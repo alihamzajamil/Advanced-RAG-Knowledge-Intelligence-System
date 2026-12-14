@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node
+node_modules/
+dist/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data (databases, uploads, vector indexes)
+data/
+backend/data/
+
+# Model weights (downloaded with scripts/download_models.py)
+models/*
+!models/README.md
+
+# Generated benchmark output from local runs (curated reports are committed explicitly)
+evaluation/benchmarks/*.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
