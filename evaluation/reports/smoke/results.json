@@ -1,0 +1,8097 @@
+{
+ "name": "smoke",
+ "description": "A quick check of the evaluation pipeline: default index, hybrid retrieval with and without reranking, and three answers.",
+ "dataset": {
+  "name": "halvard",
+  "description": "43 questions over five fictional Halvard Robotics documents (PDF, DOCX, Markdown, text), written for this project. 36 answerable (facts, paraphrases, numbers, tables, error codes, two-document questions, one policy trap) and 7 unanswerable.",
+  "questions": 43,
+  "answerable": 36
+ },
+ "started_at": "2026-12-17T05:55:15+00:00",
+ "environment": {
+  "app_version": "0.1.0",
+  "python": "3.11.15",
+  "machine": "x86_64",
+  "system": "Darwin",
+  "cpu_count": 12
+ },
+ "retrieval": [
+  {
+   "label": "structure/256+32, hybrid",
+   "variant": {
+    "index": {
+     "chunking": {
+      "strategy": "structure",
+      "size_unit": "tokens",
+      "chunk_size": 256,
+      "chunk_overlap": 32,
+      "min_chunk_size": 32,
+      "max_chunk_size": 480,
+      "semantic_breakpoint_percentile": 90.0,
+      "semantic_buffer_size": 1
+     },
+     "embedding_model": null,
+     "contextual_headers": null
+    },
+    "mode": "hybrid",
+    "rerank": false
+   },
+   "embedding_model": "BAAI/bge-small-en-v1.5",
+   "reranker_model": null,
+   "chunks": 26,
+   "indexing_ms": 16803.6,
+   "summary": {
+    "questions": 36,
+    "metrics": {
+     "mrr": 0.9398,
+     "precision@1": 0.9167,
+     "recall@1": 0.8889,
+     "hit@1": 0.9167,
+     "ndcg@1": 0.9167,
+     "document_recall@1": 0.9444,
+     "page_recall@1": 0.9333,
+     "precision@3": 0.3426,
+     "recall@3": 0.9722,
+     "hit@3": 0.9722,
+     "ndcg@3": 0.9481,
+     "document_recall@3": 1.0,
+     "page_recall@3": 1.0,
+     "precision@5": 0.2056,
+     "recall@5": 0.9722,
+     "hit@5": 0.9722,
+     "ndcg@5": 0.9481,
+     "document_recall@5": 1.0,
+     "page_recall@5": 1.0
+    },
+    "latency_ms": {
+     "p50": 21.53,
+     "p95": 24.78
+    },
+    "by_tag": {
+     "code": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "docx": {
+      "n": 9,
+      "recall@5": 1.0,
+      "mrr": 0.8704
+     },
+     "fact": {
+      "n": 12,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "md": {
+      "n": 8,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "multi-document": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "number": {
+      "n": 11,
+      "recall@5": 1.0,
+      "mrr": 0.8939
+     },
+     "paraphrase": {
+      "n": 3,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "pdf": {
+      "n": 13,
+      "recall@5": 0.9231,
+      "mrr": 0.9231
+     },
+     "reasoning": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "scope": {
+      "n": 1,
+      "recall@5": 0.0,
+      "mrr": 0.0
+     },
+     "table": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "trap": {
+      "n": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "txt": {
+      "n": 4,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     }
+    }
+   },
+   "questions": [
+    {
+     "question_id": "q01",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 29.17,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q02",
+     "answerable": true,
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 22.76,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.030835,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030777,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q03",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 22.53,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.030835,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.030798,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.030536,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q04",
+     "answerable": true,
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 23.84,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.031281,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.030769,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.03055,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.030018,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q05",
+     "answerable": true,
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 23.2,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031746,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.030536,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q06",
+     "answerable": true,
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.62,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.030777,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q07",
+     "answerable": true,
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 22.38,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.029877,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q08",
+     "answerable": true,
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.98,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030366,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.030331,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q09",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 19.45,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.030777,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.030366,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.029643,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.028205,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q10",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 22.9,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030798,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030018,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.028543,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q11",
+     "answerable": true,
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.87,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.030798,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.030769,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q12",
+     "answerable": true,
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 23.09,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.031746,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.029877,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.029469,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q13",
+     "answerable": true,
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 0.3333333333333333,
+      "precision@1": 0.0,
+      "recall@1": 0.0,
+      "hit@1": 0.0,
+      "ndcg@1": 0.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.5,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 0.5,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.1,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.031746,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030415,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q14",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.67,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031746,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.016129,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q15",
+     "answerable": true,
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.69,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031746,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03125,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.030303,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q16",
+     "answerable": true,
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 22.72,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031258,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031258,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030118,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q17",
+     "answerable": true,
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 22.01,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031281,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031054,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.031025,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q18",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 24.88,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.031746,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.027971,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q19",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 27.47,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030536,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03031,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030159,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q20",
+     "answerable": true,
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 0.5,
+      "precision@1": 0.0,
+      "recall@1": 0.0,
+      "hit@1": 0.0,
+      "ndcg@1": 0.0,
+      "document_recall@1": 0.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.6309297535714575,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 0.6309297535714575,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.42,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.032522,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.031099,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.016129,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015873,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q21",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.65,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.029572,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.029437,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q22",
+     "answerable": true,
+     "tags": [
+      "code",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.6,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.016129,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015873,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015385,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q23",
+     "answerable": true,
+     "tags": [
+      "code",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.84,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031025,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031025,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.02967,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q24",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.77,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031281,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031258,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q25",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.4,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.030159,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03009,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q26",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.44,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031281,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030798,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q27",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.11,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03055,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030415,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q28",
+     "answerable": true,
+     "tags": [
+      "trap",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.53,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.016129,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.015873,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015385,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q29",
+     "answerable": true,
+     "tags": [
+      "number",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.6,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015873,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015385,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q30",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.11,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.031054,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031025,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.030118,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.02901,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q31",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.46,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03125,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.030622,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.030579,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q32",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 20.75,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031746,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.029324,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q33",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 21.53,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031054,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.030536,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q34",
+     "answerable": true,
+     "tags": [
+      "multi-document"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 0.5,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 0.5,
+      "page_recall@1": 0.0,
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.4,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 23.03,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.032002,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.02901,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.028718,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q35",
+     "answerable": true,
+     "tags": [
+      "multi-document"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 0.5,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 0.5,
+      "page_recall@1": 1.0,
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.4,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 22.08,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.032787,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.032258,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.030769,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030579,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.030118,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q36",
+     "answerable": true,
+     "tags": [
+      "scope",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 0.0,
+      "precision@1": 0.0,
+      "recall@1": 0.0,
+      "hit@1": 0.0,
+      "ndcg@1": 0.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "hit@3": 0.0,
+      "ndcg@3": 0.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.0,
+      "recall@5": 0.0,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": null,
+     "latency_ms": 19.95,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.032018,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031778,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.031514,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030579,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.030331,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q37",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": null,
+     "latency_ms": 19.58,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.032522,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.031545,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031498,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030018,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q38",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": null,
+     "latency_ms": 20.99,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032522,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.032522,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.03101,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.030579,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.029851,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q39",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": null,
+     "latency_ms": 20.38,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032522,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031754,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.031746,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.030886,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030777,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q40",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": null,
+     "latency_ms": 21.66,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032018,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032002,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.031319,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.02967,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q41",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": null,
+     "latency_ms": 20.57,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032266,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.032266,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.030777,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.029643,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.016129,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q42",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": null,
+     "latency_ms": 19.55,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.016393,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.016129,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015873,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015385,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q43",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": null,
+     "latency_ms": 22.08,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.016393,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.016129,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.015873,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.015625,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.015385,
+       "pre_rerank_rank": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "structure/256+32, hybrid + rerank",
+   "variant": {
+    "index": {
+     "chunking": {
+      "strategy": "structure",
+      "size_unit": "tokens",
+      "chunk_size": 256,
+      "chunk_overlap": 32,
+      "min_chunk_size": 32,
+      "max_chunk_size": 480,
+      "semantic_breakpoint_percentile": 90.0,
+      "semantic_buffer_size": 1
+     },
+     "embedding_model": null,
+     "contextual_headers": null
+    },
+    "mode": "hybrid",
+    "rerank": true
+   },
+   "embedding_model": "BAAI/bge-small-en-v1.5",
+   "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+   "chunks": 26,
+   "indexing_ms": 16803.6,
+   "summary": {
+    "questions": 36,
+    "metrics": {
+     "mrr": 0.9583,
+     "precision@1": 0.9444,
+     "recall@1": 0.9167,
+     "hit@1": 0.9444,
+     "ndcg@1": 0.9444,
+     "document_recall@1": 0.9722,
+     "page_recall@1": 0.8667,
+     "precision@3": 0.3426,
+     "recall@3": 0.9722,
+     "hit@3": 0.9722,
+     "ndcg@3": 0.962,
+     "document_recall@3": 1.0,
+     "page_recall@3": 1.0,
+     "precision@5": 0.2056,
+     "recall@5": 0.9722,
+     "hit@5": 0.9722,
+     "ndcg@5": 0.962,
+     "document_recall@5": 1.0,
+     "page_recall@5": 1.0
+    },
+    "latency_ms": {
+     "p50": 751.84,
+     "p95": 1023.35
+    },
+    "by_tag": {
+     "code": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "docx": {
+      "n": 9,
+      "recall@5": 1.0,
+      "mrr": 0.9444
+     },
+     "fact": {
+      "n": 12,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "md": {
+      "n": 8,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "multi-document": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "number": {
+      "n": 11,
+      "recall@5": 1.0,
+      "mrr": 0.9545
+     },
+     "paraphrase": {
+      "n": 3,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "pdf": {
+      "n": 13,
+      "recall@5": 0.9231,
+      "mrr": 0.9231
+     },
+     "reasoning": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "scope": {
+      "n": 1,
+      "recall@5": 0.0,
+      "mrr": 0.0
+     },
+     "table": {
+      "n": 2,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "trap": {
+      "n": 1,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     },
+     "txt": {
+      "n": 4,
+      "recall@5": 1.0,
+      "mrr": 1.0
+     }
+    }
+   },
+   "questions": [
+    {
+     "question_id": "q01",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9996623339430931,
+     "latency_ms": 1145.8,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.999662,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.699246,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.514322,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.038196,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.013486,
+       "pre_rerank_rank": 6
+      }
+     ]
+    },
+    {
+     "question_id": "q02",
+     "answerable": true,
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.5274216703520106,
+     "latency_ms": 733.12,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.527422,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.001236,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.000742,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.000284,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.000131,
+       "pre_rerank_rank": 6
+      }
+     ]
+    },
+    {
+     "question_id": "q03",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9888033751679316,
+     "latency_ms": 719.67,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.988803,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.008396,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.002267,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.000187,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 2.2e-05,
+       "pre_rerank_rank": 8
+      }
+     ]
+    },
+    {
+     "question_id": "q04",
+     "answerable": true,
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.8471157411392981,
+     "latency_ms": 784.9,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": true,
+       "score": 0.847116,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.7e-05,
+       "pre_rerank_rank": 18
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 7
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 1.4e-05,
+       "pre_rerank_rank": 2
+      }
+     ]
+    },
+    {
+     "question_id": "q05",
+     "answerable": true,
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.8268796392170773,
+     "latency_ms": 720.59,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": true,
+       "score": 0.82688,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.016905,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.003714,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.001292,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.000643,
+       "pre_rerank_rank": 6
+      }
+     ]
+    },
+    {
+     "question_id": "q06",
+     "answerable": true,
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9764794999049715,
+     "latency_ms": 742.42,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.976479,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 2.5e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.3e-05,
+       "pre_rerank_rank": 10
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 1.3e-05,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q07",
+     "answerable": true,
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9999247441131576,
+     "latency_ms": 785.53,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": true,
+       "score": 0.999925,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.000684,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.000564,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 7.8e-05,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 17
+      }
+     ]
+    },
+    {
+     "question_id": "q08",
+     "answerable": true,
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9971759212368733,
+     "latency_ms": 766.92,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.997176,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.00092,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 5.6e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 4.9e-05,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 4.9e-05,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q09",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9515336924994248,
+     "latency_ms": 691.82,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": true,
+       "score": 0.951534,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 2.8e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 2e-05,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 1.9e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.4e-05,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q10",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.950400132519052,
+     "latency_ms": 732.54,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": true,
+       "score": 0.9504,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.000138,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 7.8e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 4.4e-05,
+       "pre_rerank_rank": 8
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 4.2e-05,
+       "pre_rerank_rank": 18
+      }
+     ]
+    },
+    {
+     "question_id": "q11",
+     "answerable": true,
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9627113807632319,
+     "latency_ms": 769.86,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.962711,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 3e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 2e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 7
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 10
+      }
+     ]
+    },
+    {
+     "question_id": "q12",
+     "answerable": true,
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.01574938273563525,
+     "latency_ms": 723.52,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": true,
+       "score": 0.015749,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 2.1e-05,
+       "pre_rerank_rank": 8
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 18
+      },
+      {
+       "rank": 4,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 16
+      }
+     ]
+    },
+    {
+     "question_id": "q13",
+     "answerable": true,
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 0.5,
+      "precision@1": 0.0,
+      "recall@1": 0.0,
+      "hit@1": 0.0,
+      "ndcg@1": 0.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.6309297535714575,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 0.6309297535714575,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9901385245589819,
+     "latency_ms": 275.87,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.990139,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.988965,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.357135,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.346756,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.022256,
+       "pre_rerank_rank": 2
+      }
+     ]
+    },
+    {
+     "question_id": "q14",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.845515371796017,
+     "latency_ms": 306.49,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.845515,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 4.9e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 3.3e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.4e-05,
+       "pre_rerank_rank": 7
+      }
+     ]
+    },
+    {
+     "question_id": "q15",
+     "answerable": true,
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9508983739540322,
+     "latency_ms": 779.72,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.950898,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.018827,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.005582,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.00249,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000123,
+       "pre_rerank_rank": 4
+      }
+     ]
+    },
+    {
+     "question_id": "q16",
+     "answerable": true,
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9985097406283558,
+     "latency_ms": 720.38,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.99851,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.876787,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.704402,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.497332,
+       "pre_rerank_rank": 20
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.446191,
+       "pre_rerank_rank": 2
+      }
+     ]
+    },
+    {
+     "question_id": "q17",
+     "answerable": true,
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9955150996815636,
+     "latency_ms": 751.84,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.995515,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.001902,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000494,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.000196,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.000124,
+       "pre_rerank_rank": 7
+      }
+     ]
+    },
+    {
+     "question_id": "q18",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.7931198390937345,
+     "latency_ms": 728.95,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.79312,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.4e-05,
+       "pre_rerank_rank": 8
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 1.4e-05,
+       "pre_rerank_rank": 9
+      }
+     ]
+    },
+    {
+     "question_id": "q19",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9998427356774162,
+     "latency_ms": 767.35,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.999843,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.00113,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 3.9e-05,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.8e-05,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.7e-05,
+       "pre_rerank_rank": 3
+      }
+     ]
+    },
+    {
+     "question_id": "q20",
+     "answerable": true,
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.988185588096651,
+     "latency_ms": 338.87,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.988186,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.195548,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 5.4e-05,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 4.3e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 3.8e-05,
+       "pre_rerank_rank": 8
+      }
+     ]
+    },
+    {
+     "question_id": "q21",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.6794017843967288,
+     "latency_ms": 726.19,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.679402,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 3.2e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.9e-05,
+       "pre_rerank_rank": 7
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.8e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 5,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 9
+      }
+     ]
+    },
+    {
+     "question_id": "q22",
+     "answerable": true,
+     "tags": [
+      "code",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9995865926832735,
+     "latency_ms": 743.37,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.999587,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.3e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.2e-05,
+       "pre_rerank_rank": 11
+      }
+     ]
+    },
+    {
+     "question_id": "q23",
+     "answerable": true,
+     "tags": [
+      "code",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9147037245565235,
+     "latency_ms": 775.04,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.914704,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 2.3e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 3,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 2.2e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 15
+      }
+     ]
+    },
+    {
+     "question_id": "q24",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9998783160542586,
+     "latency_ms": 778.07,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.999878,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.956971,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.853005,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.64947,
+       "pre_rerank_rank": 7
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.303102,
+       "pre_rerank_rank": 3
+      }
+     ]
+    },
+    {
+     "question_id": "q25",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9997295925171158,
+     "latency_ms": 717.72,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.99973,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.001142,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 6.4e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 5e-05,
+       "pre_rerank_rank": 10
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.7e-05,
+       "pre_rerank_rank": 6
+      }
+     ]
+    },
+    {
+     "question_id": "q26",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9991772660421485,
+     "latency_ms": 697.95,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.999177,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.002129,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000436,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 3.4e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 2.5e-05,
+       "pre_rerank_rank": 6
+      }
+     ]
+    },
+    {
+     "question_id": "q27",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9998981078732662,
+     "latency_ms": 769.03,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.999898,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.912807,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.314449,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.137585,
+       "pre_rerank_rank": 10
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.125266,
+       "pre_rerank_rank": 9
+      }
+     ]
+    },
+    {
+     "question_id": "q28",
+     "answerable": true,
+     "tags": [
+      "trap",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.006525469446259452,
+     "latency_ms": 703.73,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.006525,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 5.5e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 4.9e-05,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 3e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 2.5e-05,
+       "pre_rerank_rank": 6
+      }
+     ]
+    },
+    {
+     "question_id": "q29",
+     "answerable": true,
+     "tags": [
+      "number",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.0789737184007896,
+     "latency_ms": 697.61,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.078974,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 9
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.2e-05,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 1.2e-05,
+       "pre_rerank_rank": 7
+      }
+     ]
+    },
+    {
+     "question_id": "q30",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.7084834403345664,
+     "latency_ms": 911.29,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.708483,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 6e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 4.2e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 2.4e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 2.3e-05,
+       "pre_rerank_rank": 8
+      }
+     ]
+    },
+    {
+     "question_id": "q31",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9833143889406303,
+     "latency_ms": 830.52,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.983314,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 8.2e-05,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 5.2e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 3.8e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 2.8e-05,
+       "pre_rerank_rank": 9
+      }
+     ]
+    },
+    {
+     "question_id": "q32",
+     "answerable": true,
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9995754544825071,
+     "latency_ms": 268.86,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.999575,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.003027,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.000748,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000155,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 5.6e-05,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q33",
+     "answerable": true,
+     "tags": [
+      "number",
+      "md"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 1.0,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 1.0,
+      "precision@3": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "precision@5": 0.2,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9982295039860591,
+     "latency_ms": 720.01,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.99823,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.284589,
+       "pre_rerank_rank": 13
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Learning and Development",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.186829,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.154534,
+       "pre_rerank_rank": 8
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.054856,
+       "pre_rerank_rank": 11
+      }
+     ]
+    },
+    {
+     "question_id": "q34",
+     "answerable": true,
+     "tags": [
+      "multi-document"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 0.5,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 0.5,
+      "page_recall@1": 0.0,
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.4,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.6242636990592466,
+     "latency_ms": 753.23,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Do I get a mentor?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.624264,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.030618,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > When do I get paid?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000686,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000608,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.7e-05,
+       "pre_rerank_rank": 4
+      }
+     ]
+    },
+    {
+     "question_id": "q35",
+     "answerable": true,
+     "tags": [
+      "multi-document"
+     ],
+     "metrics": {
+      "mrr": 1.0,
+      "precision@1": 1.0,
+      "recall@1": 0.5,
+      "hit@1": 1.0,
+      "ndcg@1": 1.0,
+      "document_recall@1": 0.5,
+      "page_recall@1": 1.0,
+      "precision@3": 0.6666666666666666,
+      "recall@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.4,
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "ndcg@5": 1.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.9301819598204625,
+     "latency_ms": 756.4,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Equipment",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": true,
+       "score": 0.930182,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": true,
+       "score": 0.185865,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Maintenance",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000291,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 7.5e-05,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 2.9e-05,
+       "pre_rerank_rank": 3
+      }
+     ]
+    },
+    {
+     "question_id": "q36",
+     "answerable": true,
+     "tags": [
+      "scope",
+      "pdf"
+     ],
+     "metrics": {
+      "mrr": 0.0,
+      "precision@1": 0.0,
+      "recall@1": 0.0,
+      "hit@1": 0.0,
+      "ndcg@1": 0.0,
+      "document_recall@1": 1.0,
+      "page_recall@1": 0.0,
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "hit@3": 0.0,
+      "ndcg@3": 0.0,
+      "document_recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "precision@5": 0.0,
+      "recall@5": 0.0,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "document_recall@5": 1.0,
+      "page_recall@5": 1.0
+     },
+     "top_rerank_score": 0.01490952886799313,
+     "latency_ms": 710.38,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.01491,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 2,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Remote Work",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.003246,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Parental Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.001063,
+       "pre_rerank_rank": 13
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.000298,
+       "pre_rerank_rank": 8
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 6.3e-05,
+       "pre_rerank_rank": 7
+      }
+     ]
+    },
+    {
+     "question_id": "q37",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": 0.8131896246852137,
+     "latency_ms": 806.23,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.81319,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.104032,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Business Travel",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 0.038135,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.020847,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Sick Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 0.013323,
+       "pre_rerank_rank": 14
+      }
+     ]
+    },
+    {
+     "question_id": "q38",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": 0.9649653429481091,
+     "latency_ms": 764.93,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.964965,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.558622,
+       "pre_rerank_rank": 18
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.447283,
+       "pre_rerank_rank": 19
+      },
+      {
+       "rank": 4,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 0.432564,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Code of Conduct",
+       "pages": [
+        4,
+        4
+       ],
+       "relevant": false,
+       "score": 0.423444,
+       "pre_rerank_rank": 7
+      }
+     ]
+    },
+    {
+     "question_id": "q39",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": 0.9887371024160514,
+     "latency_ms": 1044.48,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.988737,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.946639,
+       "pre_rerank_rank": 6
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.91586,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Warranty",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.682644,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.491918,
+       "pre_rerank_rank": 5
+      }
+     ]
+    },
+    {
+     "question_id": "q40",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": 0.9494453795370006,
+     "latency_ms": 821.85,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.949445,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Revenue by Region",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.78098,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.439658,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Products",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.384139,
+       "pre_rerank_rank": 5
+      },
+      {
+       "rank": 5,
+       "file": "annual_report_2025.docx",
+       "section": "People",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.009423,
+       "pre_rerank_rank": 8
+      }
+     ]
+    },
+    {
+     "question_id": "q41",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": 0.00031298233078009104,
+     "latency_ms": 819.86,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "new_starter_faq.md",
+       "section": "New Starter FAQ > Who do I contact about my contract?",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 0.000313,
+       "pre_rerank_rank": 1
+      },
+      {
+       "rank": 2,
+       "file": "it_security_policy.txt",
+       "section": "",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.7e-05,
+       "pre_rerank_rank": 3
+      },
+      {
+       "rank": 3,
+       "file": "annual_report_2025.docx",
+       "section": "Risks and Outlook",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 2
+      },
+      {
+       "rank": 4,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.3e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Expenses",
+       "pages": [
+        3,
+        3
+       ],
+       "relevant": false,
+       "score": 1.3e-05,
+       "pre_rerank_rank": 7
+      }
+     ]
+    },
+    {
+     "question_id": "q42",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": 1.6900159062772452e-05,
+     "latency_ms": 941.15,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.7e-05,
+       "pre_rerank_rank": 9
+      },
+      {
+       "rank": 2,
+       "file": "annual_report_2025.docx",
+       "section": "Executive Summary",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 20
+      },
+      {
+       "rank": 3,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Working Hours",
+       "pages": [
+        1,
+        1
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 4
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 15
+      },
+      {
+       "rank": 5,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.4e-05,
+       "pre_rerank_rank": 2
+      }
+     ]
+    },
+    {
+     "question_id": "q43",
+     "answerable": false,
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "metrics": {},
+     "top_rerank_score": 1.6126841324635336e-05,
+     "latency_ms": 1032.48,
+     "ranking": [
+      {
+       "rank": 1,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Specifications",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 13
+      },
+      {
+       "rank": 2,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Error Codes",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.6e-05,
+       "pre_rerank_rank": 10
+      },
+      {
+       "rank": 3,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Installation",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 20
+      },
+      {
+       "rank": 4,
+       "file": "kestrel_manual.md",
+       "section": "Kestrel Collaborative Arm: Operator Manual > Safety",
+       "pages": [
+        null,
+        null
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 12
+      },
+      {
+       "rank": 5,
+       "file": "employee_handbook.pdf",
+       "section": "Halvard Robotics Employee Handbook > Annual Leave",
+       "pages": [
+        2,
+        2
+       ],
+       "relevant": false,
+       "score": 1.5e-05,
+       "pre_rerank_rank": 15
+      }
+     ]
+    }
+   ],
+   "threshold_calibration": [
+    {
+     "threshold": 0.0,
+     "answerable_passed": 36,
+     "answerable_total": 36,
+     "unanswerable_blocked": 0,
+     "unanswerable_total": 7
+    },
+    {
+     "threshold": 0.001,
+     "answerable_passed": 36,
+     "answerable_total": 36,
+     "unanswerable_blocked": 3,
+     "unanswerable_total": 7
+    },
+    {
+     "threshold": 0.005,
+     "answerable_passed": 36,
+     "answerable_total": 36,
+     "unanswerable_blocked": 3,
+     "unanswerable_total": 7
+    },
+    {
+     "threshold": 0.01,
+     "answerable_passed": 35,
+     "answerable_total": 36,
+     "unanswerable_blocked": 3,
+     "unanswerable_total": 7
+    },
+    {
+     "threshold": 0.02,
+     "answerable_passed": 33,
+     "answerable_total": 36,
+     "unanswerable_blocked": 3,
+     "unanswerable_total": 7
+    },
+    {
+     "threshold": 0.05,
+     "answerable_passed": 33,
+     "answerable_total": 36,
+     "unanswerable_blocked": 3,
+     "unanswerable_total": 7
+    },
+    {
+     "threshold": 0.1,
+     "answerable_passed": 32,
+     "answerable_total": 36,
+     "unanswerable_blocked": 3,
+     "unanswerable_total": 7
+    },
+    {
+     "threshold": 0.2,
+     "answerable_passed": 32,
+     "answerable_total": 36,
+     "unanswerable_blocked": 3,
+     "unanswerable_total": 7
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "name": "default",
+   "variant": {
+    "name": "default",
+    "index": {
+     "chunking": {
+      "strategy": "structure",
+      "size_unit": "tokens",
+      "chunk_size": 256,
+      "chunk_overlap": 32,
+      "min_chunk_size": 32,
+      "max_chunk_size": 480,
+      "semantic_breakpoint_percentile": 90.0,
+      "semantic_buffer_size": 1
+     },
+     "embedding_model": null,
+     "contextual_headers": null
+    },
+    "mode": null,
+    "rerank": null,
+    "generation": {}
+   },
+   "index": "structure/256+32",
+   "llm_model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "generation": {
+    "context_tokens": 1000,
+    "max_sources": 6,
+    "retrieval_top_k": 10,
+    "max_answer_tokens": 400,
+    "temperature": 0.1,
+    "min_rerank_score": 0.003,
+    "verify": false,
+    "verify_max_tokens": 150
+   },
+   "summary": {
+    "answerable": {
+     "n": 2,
+     "answered": 2,
+     "accuracy": 1.0,
+     "key_fact_recall": 1.0,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "answer_relevance": 0.7936,
+     "false_refusals": 0
+    },
+    "unanswerable": {
+     "n": 1,
+     "refused": 1,
+     "refusal_reasons": {
+      "insufficient_evidence": 1
+     }
+    },
+    "refusal_decision_accuracy": 1.0,
+    "grounding_vs_correctness": {
+     "grounded": {
+      "correct": 2
+     }
+    },
+    "verification_vs_correctness": {},
+    "latency_ms": {
+     "total_p50": 16876.22,
+     "total_p95": 16939.23,
+     "first_token_p50": 13290.42
+    },
+    "prompt_tokens_mean": 790.0
+   },
+   "questions": [
+    {
+     "id": "q01",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "How many days of paid annual leave does each employee get?",
+     "expected_answer": "27 days per year, in addition to public holidays.",
+     "answer": "Each employee is entitled to 27 days of paid annual leave per year [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8724,
+     "top_rerank_score": 0.9996623339430931,
+     "prompt_tokens": 703,
+     "completion_tokens": 21,
+     "timings_ms": {
+      "retrieval": 869.17,
+      "context": 57.64,
+      "time_to_first_token": 13511.59,
+      "generation": 16018.96,
+      "total": 16946.23
+     },
+     "warnings": []
+    },
+    {
+     "id": "q28",
+     "tags": [
+      "trap",
+      "txt"
+     ],
+     "question": "How often do I have to change my password?",
+     "expected_answer": "Only when there is a sign of compromise; there is no scheduled rotation.",
+     "answer": "Passwords must be changed only when there is a sign of compromise; there is no scheduled rotation [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7149,
+     "top_rerank_score": 0.006525469446259452,
+     "prompt_tokens": 877,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 729.4,
+      "context": 35.36,
+      "time_to_first_token": 13069.25,
+      "generation": 16110.97,
+      "total": 16876.22
+     },
+     "warnings": []
+    },
+    {
+     "id": "q42",
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "question": "What is the capital of Australia?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "insufficient_evidence",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 0,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 1.6900159062772452e-05,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "timings_ms": {
+      "retrieval": 871.04,
+      "total": 871.06
+     },
+     "warnings": []
+    }
+   ]
+  }
+ ],
+ "finished_at": "2026-12-17T05:56:39+00:00",
+ "duration_s": 84.8
+}

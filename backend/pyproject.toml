@@ -18,21 +18,19 @@ dependencies = [
     "python-docx>=1.1",
     "markdown-it-py>=3.0",
     "python-multipart>=0.0.9",
-]
-
-[project.optional-dependencies]
-# Local model inference (embeddings, reranking). Separate extra so the API core and CI stay light
-# until the milestones that need it.
-ml = [
+    # Local model inference (embeddings, reranking, tokenisation for chunk sizes).
     # Intel macOS: last PyTorch release with x86_64 macOS wheels; it was built against NumPy 1.x.
     "torch==2.2.2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "numpy<2; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "torch>=2.4; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "numpy>=1.26",
     # transformers 5.x disables PyTorch < 2.6 at import time; 4.57 is verified with torch 2.2.2.
     # Pinned on every platform so dev, Docker and CI run the same library versions.
     "transformers>=4.41,<5",
-    "torch>=2.4; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "sentence-transformers>=3.0",
+    "tokenizers>=0.19",
     "huggingface-hub>=0.23",
+    "qdrant-client>=1.20,<1.21",  # keep within one minor version of the Qdrant server image
 ]
 
 [dependency-groups]
@@ -85,6 +83,11 @@ python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["app"]
+
+[[tool.mypy.overrides]]
+# Untyped third-party ML libraries.
+module = ["tokenizers", "tokenizers.*", "sentence_transformers", "sentence_transformers.*"]
+ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 # PyMuPDF ships type hints, but core calls (open, load_page) are unannotated.

@@ -11,7 +11,7 @@ Nothing is downloaded: models must already exist locally (see scripts/download_m
 Results are printed and written as JSON to ``evaluation/benchmarks/environment.local.json``.
 
     cd backend
-    uv run --extra ml python ../scripts/check_environment.py
+    uv run python ../scripts/check_environment.py
 """
 
 from __future__ import annotations

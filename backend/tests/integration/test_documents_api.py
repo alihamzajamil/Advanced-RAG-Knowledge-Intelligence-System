@@ -12,9 +12,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import update
 
 from app.core.config import IngestionSettings, Settings
-from app.main import create_app
 from app.models.document import Document, DocumentStatus
 from tests.documents import Line, make_docx, make_pdf
+from tests.fakes import create_test_app
 
 pytestmark = pytest.mark.integration
 
@@ -304,7 +304,7 @@ def test_delete_knowledge_base_cascades(
 
 def test_too_many_files_rejected(settings: Settings) -> None:
     limited = settings.model_copy(update={"ingestion": IngestionSettings(max_files_per_upload=2)})
-    with TestClient(create_app(limited)) as client:
+    with TestClient(create_test_app(limited)) as client:
         kb = create_kb(client)
         files = [(f"{i}.md", f"# Doc {i}".encode()) for i in range(3)]
         status_code, body = upload(client, kb["id"], *files)
@@ -314,7 +314,7 @@ def test_too_many_files_rejected(settings: Settings) -> None:
 
 def test_pending_documents_are_recovered_on_startup(settings: Settings) -> None:
     """Documents left queued or mid-processing by a shutdown are processed at next startup."""
-    first_app = create_app(settings)
+    first_app = create_test_app(settings)
     with TestClient(first_app) as client:
         kb = create_kb(client)
         _, body = upload(client, kb["id"], ("guide.md", MARKDOWN), ("report.pdf", PDF))
@@ -327,7 +327,7 @@ def test_pending_documents_are_recovered_on_startup(settings: Settings) -> None:
             )
             session.commit()
 
-    second_app = create_app(settings)
+    second_app = create_test_app(settings)
     with TestClient(second_app) as client:
         wait(second_app)
         statuses = {
@@ -339,7 +339,7 @@ def test_pending_documents_are_recovered_on_startup(settings: Settings) -> None:
 @pytest.fixture
 def large_upload_client(settings: Settings, tmp_path: Path) -> Iterator[TestClient]:
     limited = settings.model_copy(update={"ingestion": IngestionSettings(max_upload_mb=0.01)})
-    with TestClient(create_app(limited)) as client:
+    with TestClient(create_test_app(limited)) as client:
         yield client
 
 

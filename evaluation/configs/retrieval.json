@@ -1,0 +1,20 @@
+{
+  "name": "retrieval",
+  "description": "Chunking strategies and sizes x retrieval modes x reranking on/off, default embedding model (bge-small-en-v1.5) with contextual headers.",
+  "dataset": "evaluation/datasets/halvard.json",
+  "retrieval": {
+    "k": [1, 3, 5, 10],
+    "matrix": {
+      "chunking": [
+        {"strategy": "structure", "chunk_size": 256, "chunk_overlap": 32},
+        {"strategy": "recursive", "chunk_size": 256, "chunk_overlap": 32},
+        {"strategy": "fixed", "chunk_size": 256, "chunk_overlap": 32},
+        {"strategy": "semantic", "chunk_size": 256, "chunk_overlap": 0},
+        {"strategy": "structure", "chunk_size": 128, "chunk_overlap": 16, "min_chunk_size": 16},
+        {"strategy": "structure", "chunk_size": 448, "chunk_overlap": 32}
+      ],
+      "mode": ["dense", "keyword", "hybrid"],
+      "rerank": [false, true]
+    }
+  }
+}

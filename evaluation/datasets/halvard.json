@@ -1,0 +1,858 @@
+{
+  "name": "halvard",
+  "description": "43 questions over five fictional Halvard Robotics documents (PDF, DOCX, Markdown, text), written for this project. 36 answerable (facts, paraphrases, numbers, tables, error codes, two-document questions, one policy trap) and 7 unanswerable.",
+  "corpus": "evaluation/corpus/halvard",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How many days of paid annual leave does each employee get?",
+      "expected_answer": "27 days per year, in addition to public holidays.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            2
+          ],
+          "text": "Each employee is entitled to 27 days of paid annual leave per year"
+        }
+      ],
+      "key_facts": [
+        "27"
+      ],
+      "tags": [
+        "fact",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "How much holiday are staff given each year?",
+      "expected_answer": "27 days of paid annual leave.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            2
+          ],
+          "text": "Each employee is entitled to 27 days of paid annual leave per year"
+        }
+      ],
+      "key_facts": [
+        "27"
+      ],
+      "tags": [
+        "paraphrase",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "Until when can carried-over leave days be used?",
+      "expected_answer": "Until 31 March; after that they expire.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            2
+          ],
+          "text": "Carried-over days must be taken by 31 March, after which they expire."
+        }
+      ],
+      "key_facts": [
+        "31 March"
+      ],
+      "tags": [
+        "fact",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "What is the hotel limit per night in Paris?",
+      "expected_answer": "220 euros per night.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            3
+          ],
+          "text": "Hotel costs are reimbursed up to 160 euros per night, or 220 euros per night in London, Paris and Zurich."
+        }
+      ],
+      "key_facts": [
+        "220"
+      ],
+      "tags": [
+        "number",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "How many days a week can I work from home?",
+      "expected_answer": "Up to three days per week.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            1
+          ],
+          "text": "Employees may work remotely up to three days per week."
+        }
+      ],
+      "key_facts": [
+        "three|3"
+      ],
+      "tags": [
+        "paraphrase",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "When must I tell my manager that I am sick?",
+      "expected_answer": "Before 09:30 on the first day of absence.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            2
+          ],
+          "text": "Employees who are ill must inform their manager before 09:30 on the first day of absence."
+        }
+      ],
+      "key_facts": [
+        "09:30|9:30"
+      ],
+      "tags": [
+        "paraphrase",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "How long is paid parental leave for primary and secondary caregivers?",
+      "expected_answer": "26 weeks for primary caregivers and 8 weeks for secondary caregivers.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            2
+          ],
+          "text": "Primary caregivers receive 26 weeks of paid parental leave and secondary caregivers receive 8 weeks."
+        }
+      ],
+      "key_facts": [
+        "26",
+        "8"
+      ],
+      "tags": [
+        "number",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "What is the yearly learning budget per employee?",
+      "expected_answer": "1,200 euros per year.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            4
+          ],
+          "text": "Every employee has an annual learning budget of 1,200 euros for courses, conferences and books."
+        }
+      ],
+      "key_facts": [
+        "1,200|1200"
+      ],
+      "tags": [
+        "number",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "How is approved overtime compensated?",
+      "expected_answer": "With time off in lieu: 1.5 hours for every hour worked.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            1
+          ],
+          "text": "Approved overtime is compensated with time off in lieu at a rate of 1.5 hours for every hour worked."
+        }
+      ],
+      "key_facts": [
+        "1.5"
+      ],
+      "tags": [
+        "fact",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Which tool do I use to submit expenses, and how long do I have?",
+      "expected_answer": "The Ledgerline expense tool, within 30 days of purchase.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            3
+          ],
+          "text": "Business expenses are reimbursed when submitted through the Ledgerline expense tool within 30 days of purchase"
+        }
+      ],
+      "key_facts": [
+        "Ledgerline",
+        "30"
+      ],
+      "tags": [
+        "fact",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Can I accept a gift from a supplier worth 80 euros?",
+      "expected_answer": "No: gifts worth more than 50 euros must be declared and may not be accepted.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            4
+          ],
+          "text": "Gifts from suppliers worth more than 50 euros must be declared to the compliance team and may not be accepted."
+        }
+      ],
+      "key_facts": [
+        "50"
+      ],
+      "tags": [
+        "reasoning",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "Should I take the train or fly for a three-hour journey?",
+      "expected_answer": "The train: it is preferred for journeys under four hours.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            3
+          ],
+          "text": "Train travel is preferred over flying for journeys under four hours."
+        }
+      ],
+      "key_facts": [
+        "train"
+      ],
+      "tags": [
+        "reasoning",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "By how much did revenue grow in 2025?",
+      "expected_answer": "22 percent, to 148.6 million euros.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "Revenue grew 22 percent to 148.6 million euros"
+        }
+      ],
+      "key_facts": [
+        "22"
+      ],
+      "tags": [
+        "number",
+        "docx"
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "Which region grew fastest, and why?",
+      "expected_answer": "North America (+41 percent), after the Toronto service hub opened in April.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "The fastest growth came from North America, where revenue rose 41 percent after the opening of the Toronto service hub in April."
+        }
+      ],
+      "key_facts": [
+        "North America",
+        "Toronto"
+      ],
+      "tags": [
+        "fact",
+        "docx"
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "What was Asia-Pacific revenue in 2025?",
+      "expected_answer": "26.8 million euros (18 percent of the total).",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "Asia-Pacific | 26.8 | 18%"
+        }
+      ],
+      "key_facts": [
+        "26.8"
+      ],
+      "tags": [
+        "table",
+        "docx"
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "How many engineers did Halvard have at the end of 2025?",
+      "expected_answer": "251 (up from 198 in 2024).",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "Engineering | 198 | 251"
+        }
+      ],
+      "key_facts": [
+        "251"
+      ],
+      "tags": [
+        "table",
+        "docx"
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "How many employees did the company have at year end?",
+      "expected_answer": "612 employees.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "Headcount grew to 612 employees at year end."
+        }
+      ],
+      "key_facts": [
+        "612"
+      ],
+      "tags": [
+        "number",
+        "docx"
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "What are the main business risks?",
+      "expected_answer": "Dependence on a single gearbox supplier, rising semiconductor prices and slower growth in European logistics.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "The main risks are dependence on a single supplier for precision gearboxes, rising semiconductor prices and slower growth in European logistics."
+        }
+      ],
+      "key_facts": [
+        "gearbox",
+        "semiconductor"
+      ],
+      "tags": [
+        "fact",
+        "docx"
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "Until when will spare parts for the Heron arm be available?",
+      "expected_answer": "Until 2030.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "spare parts for the Heron will remain available until 2030"
+        }
+      ],
+      "key_facts": [
+        "2030"
+      ],
+      "tags": [
+        "fact",
+        "docx"
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "How much was spent on research and development?",
+      "expected_answer": "17.9 million euros, 12 percent of revenue.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "Research and development spending was 17.9 million euros, or 12 percent of revenue."
+        }
+      ],
+      "key_facts": [
+        "17.9"
+      ],
+      "tags": [
+        "number",
+        "docx"
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "Where will the new production line be opened?",
+      "expected_answer": "In Brno.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "annual_report_2025.docx",
+          "pages": null,
+          "text": "plans to open a production line in Brno"
+        }
+      ],
+      "key_facts": [
+        "Brno"
+      ],
+      "tags": [
+        "fact",
+        "docx"
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "What does error E-217 mean?",
+      "expected_answer": "Communication with the controller was lost; check the cable and restart the controller.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "kestrel_manual.md",
+          "pages": null,
+          "text": "E-217 means communication with the controller was lost."
+        }
+      ],
+      "key_facts": [
+        "controller"
+      ],
+      "tags": [
+        "code",
+        "md"
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "What should I do after an E-412 error?",
+      "expected_answer": "Do not restart the arm; contact Halvard service (encoder fault).",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "kestrel_manual.md",
+          "pages": null,
+          "text": "E-412 means an encoder fault in one of the joints. Do not restart the arm; contact Halvard service."
+        }
+      ],
+      "key_facts": [
+        "service"
+      ],
+      "tags": [
+        "code",
+        "md"
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "What is the maximum payload of the Kestrel arm?",
+      "expected_answer": "12 kg.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "kestrel_manual.md",
+          "pages": null,
+          "text": "It has a maximum payload of 12 kg and a reach of 1,300 mm."
+        }
+      ],
+      "key_facts": [
+        "12"
+      ],
+      "tags": [
+        "number",
+        "md"
+      ]
+    },
+    {
+      "id": "q25",
+      "question": "How often should the gearbox lubricant be replaced?",
+      "expected_answer": "Every 8,000 operating hours or every two years, whichever comes first.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "kestrel_manual.md",
+          "pages": null,
+          "text": "Replace the gearbox lubricant every 8,000 operating hours or every two years, whichever comes first."
+        }
+      ],
+      "key_facts": [
+        "8,000|8000",
+        "two years|2 years"
+      ],
+      "tags": [
+        "number",
+        "md"
+      ]
+    },
+    {
+      "id": "q26",
+      "question": "At what contact force does the arm stop?",
+      "expected_answer": "Above 150 newtons.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "kestrel_manual.md",
+          "pages": null,
+          "text": "The arm stops automatically when contact force exceeds 150 newtons."
+        }
+      ],
+      "key_facts": [
+        "150"
+      ],
+      "tags": [
+        "number",
+        "md"
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "How long is the warranty on the Kestrel?",
+      "expected_answer": "36 months from delivery, parts and labour.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "kestrel_manual.md",
+          "pages": null,
+          "text": "The Kestrel has a warranty of 36 months from delivery, covering parts and labour."
+        }
+      ],
+      "key_facts": [
+        "36"
+      ],
+      "tags": [
+        "fact",
+        "md"
+      ]
+    },
+    {
+      "id": "q28",
+      "question": "How often do I have to change my password?",
+      "expected_answer": "Only when there is a sign of compromise; there is no scheduled rotation.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "it_security_policy.txt",
+          "pages": null,
+          "text": "Passwords are changed only when there is a sign of compromise; there is no scheduled rotation."
+        }
+      ],
+      "key_facts": [
+        "compromise"
+      ],
+      "tags": [
+        "trap",
+        "txt"
+      ]
+    },
+    {
+      "id": "q29",
+      "question": "What is the minimum password length?",
+      "expected_answer": "14 characters.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "it_security_policy.txt",
+          "pages": null,
+          "text": "Passwords must be at least 14 characters long."
+        }
+      ],
+      "key_facts": [
+        "14"
+      ],
+      "tags": [
+        "number",
+        "txt"
+      ]
+    },
+    {
+      "id": "q30",
+      "question": "How quickly must a security incident be reported?",
+      "expected_answer": "Within one hour.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "it_security_policy.txt",
+          "pages": null,
+          "text": "Suspected security incidents must be reported to the security team within one hour"
+        }
+      ],
+      "key_facts": [
+        "one hour|1 hour|60 minutes"
+      ],
+      "tags": [
+        "fact",
+        "txt"
+      ]
+    },
+    {
+      "id": "q31",
+      "question": "How is customer robot telemetry classified?",
+      "expected_answer": "Confidential.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "it_security_policy.txt",
+          "pages": null,
+          "text": "Customer robot telemetry is Confidential."
+        }
+      ],
+      "key_facts": [
+        "Confidential"
+      ],
+      "tags": [
+        "fact",
+        "txt"
+      ]
+    },
+    {
+      "id": "q32",
+      "question": "When are salaries paid?",
+      "expected_answer": "On the 25th of each month (earlier if it falls on a weekend).",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "new_starter_faq.md",
+          "pages": null,
+          "text": "Salaries are paid on the 25th of each month."
+        }
+      ],
+      "key_facts": [
+        "25"
+      ],
+      "tags": [
+        "fact",
+        "md"
+      ]
+    },
+    {
+      "id": "q33",
+      "question": "How much does Halvard contribute to the pension plan?",
+      "expected_answer": "6 percent of base salary, plus matching of employee contributions up to another 3 percent.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "new_starter_faq.md",
+          "pages": null,
+          "text": "Halvard contributes 6 percent of base salary to the company pension plan, and matches employee contributions up to an additional 3 percent."
+        }
+      ],
+      "key_facts": [
+        "6",
+        "3"
+      ],
+      "tags": [
+        "number",
+        "md"
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "What equipment does a new starter receive, and do they get a buddy?",
+      "expected_answer": "A laptop and a monitor on the first day, and an onboarding buddy from another team for three months.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            4
+          ],
+          "text": "New employees receive a laptop and a monitor on their first day."
+        },
+        {
+          "document": "new_starter_faq.md",
+          "pages": null,
+          "text": "Every new starter is paired with an onboarding buddy from another team for their first three months."
+        }
+      ],
+      "key_facts": [
+        "laptop",
+        "monitor",
+        "buddy"
+      ],
+      "tags": [
+        "multi-document"
+      ]
+    },
+    {
+      "id": "q35",
+      "question": "How must work laptops be protected, and how often are they replaced?",
+      "expected_answer": "Full-disk encryption and automatic lock after five minutes; replaced every four years.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "it_security_policy.txt",
+          "pages": null,
+          "text": "Work laptops use full-disk encryption and lock automatically after five minutes of inactivity."
+        },
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            4
+          ],
+          "text": "Laptops are replaced every four years"
+        }
+      ],
+      "key_facts": [
+        "encryption",
+        "four years|4 years"
+      ],
+      "tags": [
+        "multi-document"
+      ]
+    },
+    {
+      "id": "q36",
+      "question": "How many vacation days do contractors get?",
+      "expected_answer": "The handbook does not say: contractors are covered by their individual agreements.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "employee_handbook.pdf",
+          "pages": [
+            1
+          ],
+          "text": "Contractors are covered by their individual agreements, not by this handbook."
+        }
+      ],
+      "key_facts": [
+        "agreement"
+      ],
+      "tags": [
+        "scope",
+        "pdf"
+      ]
+    },
+    {
+      "id": "q37",
+      "question": "What is the dress code at Halvard?",
+      "expected_answer": "",
+      "answerable": false,
+      "evidence": [],
+      "key_facts": [],
+      "tags": [
+        "unanswerable",
+        "on-topic"
+      ]
+    },
+    {
+      "id": "q38",
+      "question": "Who is the CEO of Halvard Robotics?",
+      "expected_answer": "",
+      "answerable": false,
+      "evidence": [],
+      "key_facts": [],
+      "tags": [
+        "unanswerable",
+        "on-topic"
+      ]
+    },
+    {
+      "id": "q39",
+      "question": "How much does a Kestrel arm cost?",
+      "expected_answer": "",
+      "answerable": false,
+      "evidence": [],
+      "key_facts": [],
+      "tags": [
+        "unanswerable",
+        "on-topic"
+      ]
+    },
+    {
+      "id": "q40",
+      "question": "What was the company's revenue in 2023?",
+      "expected_answer": "",
+      "answerable": false,
+      "evidence": [],
+      "key_facts": [],
+      "tags": [
+        "unanswerable",
+        "on-topic"
+      ]
+    },
+    {
+      "id": "q41",
+      "question": "Is there a company car scheme?",
+      "expected_answer": "",
+      "answerable": false,
+      "evidence": [],
+      "key_facts": [],
+      "tags": [
+        "unanswerable",
+        "on-topic"
+      ]
+    },
+    {
+      "id": "q42",
+      "question": "What is the capital of Australia?",
+      "expected_answer": "",
+      "answerable": false,
+      "evidence": [],
+      "key_facts": [],
+      "tags": [
+        "unanswerable",
+        "off-topic"
+      ]
+    },
+    {
+      "id": "q43",
+      "question": "How do I bake sourdough bread?",
+      "expected_answer": "",
+      "answerable": false,
+      "evidence": [],
+      "key_facts": [],
+      "tags": [
+        "unanswerable",
+        "off-topic"
+      ]
+    }
+  ]
+}

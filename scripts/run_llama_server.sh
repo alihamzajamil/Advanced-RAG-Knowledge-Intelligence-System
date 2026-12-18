@@ -43,7 +43,7 @@ elif ! command -v "${SERVER_BIN}" >/dev/null 2>&1; then
 fi
 if [[ ! -f "${MODEL_PATH}" ]]; then
   echo "error: model file not found: ${MODEL_PATH}" >&2
-  echo "       run: cd backend && uv run --extra ml python ../scripts/download_models.py" >&2
+  echo "       run: cd backend && uv run python ../scripts/download_models.py" >&2
   exit 1
 fi
 

@@ -69,6 +69,14 @@ class Document(Base):
     char_count: Mapped[int | None] = mapped_column(Integer, default=None)
     warnings: Mapped[list[str]] = mapped_column(JSON, default=list)
     processing_ms: Mapped[int | None] = mapped_column(Integer, default=None)
+    chunk_count: Mapped[int | None] = mapped_column(Integer, default=None)
+    # The exact ChunkingConfig (as JSON) the current chunks were built with.
+    chunking_config: Mapped[dict[str, Any] | None] = mapped_column(JSON, default=None)
+    # Embedding model of the document's vectors in the vector store.
+    embedding_model: Mapped[str | None] = mapped_column(String(200), default=None)
+    # Per-stage timings and counters of the last successful processing run, e.g.
+    # {"extract_ms": 120, "chunk_ms": 4, "embed_ms": 900, "index_ms": 30, "cache_hits": 3}.
+    processing_stats: Mapped[dict[str, int] | None] = mapped_column(JSON, default=None)
 
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
@@ -80,6 +88,12 @@ class Document(Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
         order_by="DocumentPage.ordinal",
+    )
+    chunks: Mapped[list[Chunk]] = relationship(
+        back_populates="document",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+        order_by="Chunk.ordinal",
     )
 
 
@@ -109,3 +123,37 @@ class DocumentPage(Base):
     blocks: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
 
     document: Mapped[Document] = relationship(back_populates="pages")
+
+
+class Chunk(Base):
+    """A retrievable unit of a document.
+
+    ``text == document_text[char_start:char_end]``, where the document text is its pages joined
+    by "\n\n" (the same offsets as ``DocumentPage.char_start``). ``page_start``/``page_end``
+    are physical page numbers (``None`` for unpaginated formats); ``section_path`` lists the
+    enclosing headings, outermost first.
+    """
+
+    __tablename__ = "chunks"
+    __table_args__ = (UniqueConstraint("document_id", "ordinal", name="uq_chunks_ordinal"),)
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    # Denormalised so retrieval can filter by knowledge base without a join.
+    knowledge_base_id: Mapped[str] = mapped_column(
+        ForeignKey("knowledge_bases.id", ondelete="CASCADE"), index=True
+    )
+    ordinal: Mapped[int] = mapped_column(Integer)
+    char_start: Mapped[int] = mapped_column(Integer)
+    char_end: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    token_count: Mapped[int] = mapped_column(Integer)
+    page_start: Mapped[int | None] = mapped_column(Integer, default=None)
+    page_end: Mapped[int | None] = mapped_column(Integer, default=None)
+    section_path: Mapped[list[str]] = mapped_column(JSON, default=list)
+    # Every section the chunk's content comes from (usually just ``section_path``).
+    section_paths: Mapped[list[list[str]]] = mapped_column(JSON, default=list)
+
+    document: Mapped[Document] = relationship(back_populates="chunks")

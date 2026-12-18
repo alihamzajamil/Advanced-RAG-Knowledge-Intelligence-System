@@ -32,9 +32,9 @@ On Linux you can build from source (`cmake -B build && cmake --build build -j`) 
 
 ```bash
 cd backend
-uv sync --extra ml
-uv run --extra ml python ../scripts/download_models.py --list   # see every option and its size
-uv run --extra ml python ../scripts/download_models.py           # default set (~2.7 GB)
+uv sync
+uv run python ../scripts/download_models.py --list   # see every option and its size
+uv run python ../scripts/download_models.py           # default set (~2.7 GB)
 ```
 
 The default set is the LLM, the embedder and the reranker:
@@ -60,7 +60,7 @@ Then `GET http://127.0.0.1:8000/api/v1/health/ready` on the backend reports `llm
 
 ```bash
 cd backend
-uv run --extra ml python ../scripts/check_environment.py
+uv run python ../scripts/check_environment.py
 ```
 
 This writes `evaluation/benchmarks/environment.local.json`, which contains embedding throughput,

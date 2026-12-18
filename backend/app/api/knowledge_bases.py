@@ -21,6 +21,7 @@ from app.schemas.documents import (
     PageList,
     PageRead,
     RejectedFile,
+    ReprocessResponse,
     UploadResponse,
 )
 from app.services.ingestion.service import IncomingFile
@@ -41,6 +42,11 @@ def _kb_read(summary: KnowledgeBaseSummary) -> KnowledgeBaseRead:
         name=kb.name,
         description=kb.description,
         document_count=summary.document_count,
+        chunking=summary.chunking,
+        chunking_is_default=kb.chunking_config is None,
+        stale_document_count=summary.stale_document_count,
+        embedding_model=summary.embedding_model,
+        indexed_chunk_count=summary.indexed_chunk_count,
         created_at=kb.created_at,
         updated_at=kb.updated_at,
     )
@@ -55,7 +61,7 @@ def _kb_read(summary: KnowledgeBaseSummary) -> KnowledgeBaseRead:
 def create_knowledge_base(
     body: KnowledgeBaseCreate, service: KnowledgeBaseServiceDep
 ) -> KnowledgeBaseRead:
-    return _kb_read(service.create(body.name, body.description))
+    return _kb_read(service.create(body.name, body.description, body.chunking))
 
 
 @router.get("/knowledge-bases", response_model=list[KnowledgeBaseRead])
@@ -74,13 +80,43 @@ def get_knowledge_base(
 def update_knowledge_base(
     knowledge_base_id: str, body: KnowledgeBaseUpdate, service: KnowledgeBaseServiceDep
 ) -> KnowledgeBaseRead:
-    return _kb_read(service.update(knowledge_base_id, name=body.name, description=body.description))
+    return _kb_read(
+        service.update(
+            knowledge_base_id,
+            name=body.name,
+            description=body.description,
+            chunking=body.chunking,
+            reset_chunking="chunking" in body.model_fields_set and body.chunking is None,
+        )
+    )
 
 
 @router.delete("/knowledge-bases/{knowledge_base_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_knowledge_base(knowledge_base_id: str, service: KnowledgeBaseServiceDep) -> Response:
     service.delete(knowledge_base_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post(
+    "/knowledge-bases/{knowledge_base_id}/reprocess",
+    response_model=ReprocessResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="Re-run processing (extraction and chunking) for a knowledge base",
+    description=(
+        "By default only stale documents (chunked with settings other than the knowledge "
+        "base's current ones) are queued; `only_stale=false` queues every ready or failed one."
+    ),
+)
+def reprocess_knowledge_base(
+    knowledge_base_id: str,
+    service: DocumentServiceDep,
+    only_stale: bool = True,
+) -> ReprocessResponse:
+    return ReprocessResponse(
+        queued_document_ids=service.reprocess_knowledge_base(
+            knowledge_base_id, only_stale=only_stale
+        )
+    )
 
 
 # --- documents ----------------------------------------------------------------------------

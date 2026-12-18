@@ -1,0 +1,12 @@
+{
+  "name": "answers",
+  "description": "End-to-end answers with the local LLM: the default pipeline (with the LLM self-verification pass, to measure how often it agrees with the deterministic labels), reranking off, and a smaller context budget. Needs llama-server.",
+  "dataset": "evaluation/datasets/halvard.json",
+  "answers": {
+    "variants": [
+      {"name": "default + verification", "generation": {"verify": true}},
+      {"name": "no reranking", "rerank": false},
+      {"name": "context budget 500", "generation": {"context_tokens": 500}}
+    ]
+  }
+}

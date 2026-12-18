@@ -14,6 +14,7 @@ from app.core.config import Settings
 from app.core.logging import get_logger
 from app.database.session import check_database
 from app.schemas.health import DependencyStatus, HealthResponse, ReadinessResponse
+from app.services.vectorstore.qdrant import QdrantVectorStore
 
 router = APIRouter(prefix="/health", tags=["health"])
 logger = get_logger(__name__)
@@ -33,6 +34,16 @@ async def _check_database(engine: Engine) -> DependencyStatus:
             status="unavailable", latency_ms=_elapsed_ms(start), detail=type(exc).__name__
         )
     return DependencyStatus(status="ok", latency_ms=_elapsed_ms(start))
+
+
+async def _check_vector_store(store: QdrantVectorStore) -> DependencyStatus:
+    start = time.perf_counter()
+    ok, detail = await run_in_threadpool(store.health)
+    if not ok:
+        logger.warning("health.vector_store_unavailable", detail=detail)
+    return DependencyStatus(
+        status="ok" if ok else "unavailable", latency_ms=_elapsed_ms(start), detail=detail
+    )
 
 
 async def _check_llm_server(client: httpx.AsyncClient, settings: Settings) -> DependencyStatus:
@@ -67,14 +78,16 @@ async def health(request: Request) -> HealthResponse:
 async def readiness(request: Request, response: Response) -> ReadinessResponse:
     """Readiness probe.
 
-    The database is required (503 when down). The LLM server is optional for readiness: without
-    it the API still manages and indexes documents, so the status is ``degraded`` with HTTP 200.
+    The database and the vector store are required (503 when either is down). The LLM server is
+    optional for readiness: without it the API still manages, indexes and searches documents,
+    so the status is ``degraded`` with HTTP 200.
     """
     settings: Settings = request.app.state.settings
     database = await _check_database(request.app.state.engine)
+    vector_store = await _check_vector_store(request.app.state.vector_store)
     llm_server = await _check_llm_server(request.app.state.http_client, settings)
 
-    if database.status != "ok":
+    if database.status != "ok" or vector_store.status != "ok":
         overall = "unavailable"
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     elif llm_server.status != "ok":
@@ -82,5 +95,6 @@ async def readiness(request: Request, response: Response) -> ReadinessResponse:
     else:
         overall = "ready"
     return ReadinessResponse(
-        status=overall, checks={"database": database, "llm_server": llm_server}
+        status=overall,
+        checks={"database": database, "vector_store": vector_store, "llm_server": llm_server},
     )

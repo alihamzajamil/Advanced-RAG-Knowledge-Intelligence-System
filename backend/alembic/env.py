@@ -19,6 +19,7 @@ from app.core.config import get_settings
 from app.database.base import Base
 from app.database.session import create_db_engine
 from app.database.types import UTCDateTime
+from app.services.retrieval.keyword import is_fts_object
 
 config = context.config
 if config.config_file_name is not None and config.attributes.get("configure_logger", True):
@@ -38,6 +39,14 @@ def render_item(type_: str, obj: Any, autogen_context: Any) -> str | bool:
     return False
 
 
+def include_object(
+    obj: Any, name: str | None, type_: str, reflected: bool, compare_to: Any
+) -> bool:
+    """Skip the FTS5 keyword index: derived data the application creates and rebuilds itself
+    (app/services/retrieval/keyword.py), not part of the migrated schema."""
+    return not (type_ == "table" and name is not None and is_fts_object(name))
+
+
 def _database_url() -> str:
     # Tests pass an explicit URL through config attributes; otherwise use app settings.
     url = config.attributes.get("database_url")
@@ -50,6 +59,7 @@ def run_migrations_offline() -> None:
         url=_database_url(),
         target_metadata=target_metadata,
         render_item=render_item,
+        include_object=include_object,
         literal_binds=True,
         render_as_batch=True,
         dialect_opts={"paramstyle": "named"},
@@ -71,6 +81,7 @@ def run_migrations_online() -> None:
             target_metadata=target_metadata,
             render_as_batch=True,
             render_item=render_item,
+            include_object=include_object,
         )
         with context.begin_transaction():
             context.run_migrations()

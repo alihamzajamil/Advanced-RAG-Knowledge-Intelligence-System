@@ -3,11 +3,11 @@
 GGUF LLM files go to ``models/llm/``. Sentence-Transformers models (embeddings, rerankers, NLI)
 are snapshotted into ``models/hf/`` so the backend can run fully offline afterwards.
 
-Run from the backend environment (needs the ``ml`` extra for ``huggingface_hub``)::
+Run from the backend environment::
 
     cd backend
-    uv run --extra ml python ../scripts/download_models.py --list
-    uv run --extra ml python ../scripts/download_models.py llm:qwen3-4b embed:bge-base
+    uv run python ../scripts/download_models.py --list
+    uv run python ../scripts/download_models.py llm:qwen3-4b embed:bge-base
 """
 
 from __future__ import annotations

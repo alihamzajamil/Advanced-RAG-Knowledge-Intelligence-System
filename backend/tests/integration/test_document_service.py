@@ -18,6 +18,7 @@ from app.services.ingestion.pipeline import ExtractionPipeline
 from app.services.ingestion.service import DocumentService, IncomingFile
 from app.services.ingestion.storage import FileStorage
 from app.services.ingestion.types import ExtractedDocument
+from tests.fakes import make_indexer, make_test_chunker
 
 pytestmark = pytest.mark.integration
 
@@ -58,7 +59,13 @@ def make_service(
     run: Callable[[Path, DocumentFormat], ExtractedDocument],
 ) -> tuple[DocumentService, ManualWorker]:
     service = DocumentService(
-        sessions, FileStorage(settings.uploads_dir), StubPipeline(settings, run), settings.ingestion
+        sessions,
+        FileStorage(settings.uploads_dir),
+        StubPipeline(settings, run),
+        settings.ingestion,
+        make_test_chunker(),
+        settings.chunking,
+        make_indexer(settings),
     )
     worker = ManualWorker()
     service.attach_worker(worker)  # type: ignore[arg-type]
@@ -147,3 +154,35 @@ def test_upload_queues_accepted_documents(
     service, worker = make_service(settings, sessions, ExtractionPipeline(settings.ingestion).run)
     document_id = upload_one(service, sessions)
     assert worker.submitted == [document_id]
+
+
+def test_missing_model_fails_document_with_clear_reason(
+    settings: Settings, sessions: sessionmaker[Session]
+) -> None:
+    from app.core.config import ChunkingConfig
+    from app.services.chunking.chunker import DocumentChunker
+    from app.services.models import ModelNotAvailableError
+    from app.services.text.tokenization import Tokenizer
+
+    def missing() -> Tokenizer:
+        raise ModelNotAvailableError("Model 'x' is not downloaded.")
+
+    real = ExtractionPipeline(settings.ingestion)
+    service = DocumentService(
+        sessions,
+        FileStorage(settings.uploads_dir),
+        real,
+        settings.ingestion,
+        DocumentChunker(missing, missing),  # type: ignore[arg-type]
+        ChunkingConfig(),  # size_unit="tokens" needs the embedding model's tokenizer
+        make_indexer(settings),
+    )
+    service.attach_worker(ManualWorker())  # type: ignore[arg-type]
+    document_id = upload_one(service, sessions)
+    service.process(document_id)
+    with sessions() as session:
+        document = session.get(Document, document_id)
+        assert document is not None
+        assert document.status is DocumentStatus.FAILED
+        assert document.error_code == "model_not_available"
+        assert document.chunk_count is None

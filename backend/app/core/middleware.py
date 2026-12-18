@@ -8,6 +8,7 @@ For every HTTP request it:
 * accepts a well-formed ``X-Request-ID`` from the client or generates one;
 * binds it to the logging context so every log line of the request carries it;
 * exposes it on ``request.state.request_id`` and in the response header;
+* sets ``X-Content-Type-Options: nosniff`` on every response;
 * logs one summary line with method, path, status and duration;
 * turns an unhandled exception into a JSON 500 that still carries the request id.
 """
@@ -64,6 +65,9 @@ class RequestContextMiddleware:
                 status_code = message["status"]
                 headers = list(message.get("headers", []))
                 headers.append((REQUEST_ID_HEADER.encode("latin-1"), request_id.encode("latin-1")))
+                # Never let a browser reinterpret a response (e.g. a Markdown report holding
+                # document text) as HTML.
+                headers.append((b"x-content-type-options", b"nosniff"))
                 message["headers"] = headers
             await send(message)
 

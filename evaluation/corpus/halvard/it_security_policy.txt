@@ -1,0 +1,19 @@
+HALVARD ROBOTICS IT SECURITY POLICY
+
+PASSWORDS
+Passwords must be at least 14 characters long. Passwords are changed only when there is a sign of compromise; there is no scheduled rotation. A password manager approved by IT must be used to store work passwords.
+
+MULTI-FACTOR AUTHENTICATION
+Multi-factor authentication is mandatory for email, the VPN and all production systems. Hardware security keys are issued to administrators and to employees in finance.
+
+DEVICES
+Work laptops use full-disk encryption and lock automatically after five minutes of inactivity. Personal devices may be used for email and chat only, and only after installing the Halvard device management profile.
+
+DATA CLASSIFICATION
+Data is classified as Public, Internal, Confidential or Restricted. Customer robot telemetry is Confidential. Source code for the Perch software is Restricted and may not be stored outside the company code repository.
+
+INCIDENT REPORTING
+Suspected security incidents must be reported to the security team within one hour, by email to the security desk or by calling the internal number 4400. Phishing emails should be reported with the Report Phishing button and then deleted.
+
+ACCESS REVIEWS
+Managers review the access rights of their team every quarter. Accounts of employees who leave the company are disabled on their last working day.

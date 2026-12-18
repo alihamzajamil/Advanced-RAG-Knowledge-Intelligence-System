@@ -1,0 +1,13 @@
+{
+  "name": "contextual-headers",
+  "description": "Does prefixing each chunk's embedding text with its document title and section path help? Structure chunking, 256 tokens.",
+  "dataset": "evaluation/datasets/halvard.json",
+  "retrieval": {
+    "k": [1, 3, 5, 10],
+    "matrix": {
+      "contextual_headers": [true, false],
+      "mode": ["dense", "hybrid"],
+      "rerank": [false, true]
+    }
+  }
+}

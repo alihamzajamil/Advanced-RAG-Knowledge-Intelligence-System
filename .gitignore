@@ -21,6 +21,9 @@ dist/
 # Runtime data (databases, uploads, vector indexes)
 data/
 backend/data/
+*.db
+*.db-shm
+*.db-wal
 
 # Model weights (downloaded with scripts/download_models.py)
 models/*

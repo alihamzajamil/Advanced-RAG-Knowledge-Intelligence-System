@@ -1,0 +1,5637 @@
+{
+ "name": "answers",
+ "description": "End-to-end answers with the local LLM: the default pipeline (with the LLM self-verification pass, to measure how often it agrees with the deterministic labels), reranking off, and a smaller context budget. Needs llama-server.",
+ "dataset": {
+  "name": "halvard",
+  "description": "43 questions over five fictional Halvard Robotics documents (PDF, DOCX, Markdown, text), written for this project. 36 answerable (facts, paraphrases, numbers, tables, error codes, two-document questions, one policy trap) and 7 unanswerable.",
+  "questions": 43,
+  "answerable": 36
+ },
+ "started_at": "2026-12-17T11:59:43+00:00",
+ "environment": {
+  "app_version": "0.1.0",
+  "python": "3.11.15",
+  "machine": "x86_64",
+  "system": "Darwin",
+  "cpu_count": 12
+ },
+ "retrieval": [],
+ "answers": [
+  {
+   "name": "default + verification",
+   "variant": {
+    "name": "default + verification",
+    "index": {
+     "chunking": {
+      "strategy": "structure",
+      "size_unit": "tokens",
+      "chunk_size": 256,
+      "chunk_overlap": 32,
+      "min_chunk_size": 32,
+      "max_chunk_size": 480,
+      "semantic_breakpoint_percentile": 90.0,
+      "semantic_buffer_size": 1
+     },
+     "embedding_model": null,
+     "contextual_headers": null
+    },
+    "mode": null,
+    "rerank": null,
+    "generation": {
+     "verify": true
+    }
+   },
+   "index": "structure/256+32",
+   "llm_model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "generation": {
+    "context_tokens": 1000,
+    "max_sources": 6,
+    "retrieval_top_k": 10,
+    "max_answer_tokens": 400,
+    "temperature": 0.1,
+    "min_rerank_score": 0.003,
+    "verify": true,
+    "verify_max_tokens": 150
+   },
+   "summary": {
+    "answerable": {
+     "n": 36,
+     "answered": 35,
+     "accuracy": 0.9444,
+     "key_fact_recall": 0.9583,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1713,
+     "context_recall": 0.9722,
+     "answer_relevance": 0.8194,
+     "false_refusals": 1
+    },
+    "unanswerable": {
+     "n": 7,
+     "refused": 7,
+     "refusal_reasons": {
+      "model_declined": 4,
+      "insufficient_evidence": 3
+     }
+    },
+    "refusal_decision_accuracy": 0.9767,
+    "grounding_vs_correctness": {
+     "grounded": {
+      "correct": 28,
+      "incorrect": 1
+     },
+     "partially_grounded": {
+      "correct": 6
+     }
+    },
+    "verification_vs_correctness": {
+     "supported": {
+      "correct": 34,
+      "incorrect": 1
+     }
+    },
+    "latency_ms": {
+     "total_p50": 14153.46,
+     "total_p95": 26008.32,
+     "first_token_p50": 7563.98
+    },
+    "prompt_tokens_mean": 940.2
+   },
+   "questions": [
+    {
+     "id": "q01",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "How many days of paid annual leave does each employee get?",
+     "expected_answer": "27 days per year, in addition to public holidays.",
+     "answer": "Each employee is entitled to 27 days of paid annual leave per year [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8724,
+     "top_rerank_score": 0.9996623339430931,
+     "prompt_tokens": 803,
+     "completion_tokens": 21,
+     "timings_ms": {
+      "retrieval": 1403.61,
+      "context": 34.96,
+      "time_to_first_token": 2641.28,
+      "generation": 5582.16,
+      "total": 10066.48,
+      "verification": 3043.95
+     },
+     "warnings": []
+    },
+    {
+     "id": "q02",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "How much holiday are staff given each year?",
+     "expected_answer": "27 days of paid annual leave.",
+     "answer": "Staff are given 27 days of paid annual leave each year, in addition to public holidays [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8193,
+     "top_rerank_score": 0.5274216703520106,
+     "prompt_tokens": 819,
+     "completion_tokens": 25,
+     "timings_ms": {
+      "retrieval": 791.87,
+      "context": 10.9,
+      "time_to_first_token": 6682.29,
+      "generation": 9622.88,
+      "total": 13002.85,
+      "verification": 2576.27
+     },
+     "warnings": []
+    },
+    {
+     "id": "q03",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "Until when can carried-over leave days be used?",
+     "expected_answer": "Until 31 March; after that they expire.",
+     "answer": "Carried-over leave days must be taken by 31 March, after which they expire [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8023,
+     "top_rerank_score": 0.9888033751679316,
+     "prompt_tokens": 815,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 711.94,
+      "context": 8.91,
+      "time_to_first_token": 4957.09,
+      "generation": 7785.93,
+      "total": 11035.06,
+      "verification": 2527.39
+     },
+     "warnings": []
+    },
+    {
+     "id": "q04",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "What is the hotel limit per night in Paris?",
+     "expected_answer": "220 euros per night.",
+     "answer": "The hotel cost reimbursement limit per night in Paris is 220 euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8599,
+     "top_rerank_score": 0.8471157411392981,
+     "prompt_tokens": 1018,
+     "completion_tokens": 21,
+     "timings_ms": {
+      "retrieval": 710.14,
+      "context": 15.36,
+      "time_to_first_token": 13250.22,
+      "generation": 15953.05,
+      "total": 19723.47,
+      "verification": 3043.72
+     },
+     "warnings": []
+    },
+    {
+     "id": "q05",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "How many days a week can I work from home?",
+     "expected_answer": "Up to three days per week.",
+     "answer": "Employees may work remotely up to three days per week [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.736,
+     "top_rerank_score": 0.8268796392170773,
+     "prompt_tokens": 850,
+     "completion_tokens": 16,
+     "timings_ms": {
+      "retrieval": 766.99,
+      "context": 7.95,
+      "time_to_first_token": 3220.94,
+      "generation": 5017.81,
+      "total": 8564.75,
+      "verification": 2770.92
+     },
+     "warnings": []
+    },
+    {
+     "id": "q06",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "When must I tell my manager that I am sick?",
+     "expected_answer": "Before 09:30 on the first day of absence.",
+     "answer": "You must tell your manager before 09:30 on the first day of absence if you are ill [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8214,
+     "top_rerank_score": 0.9764794999049715,
+     "prompt_tokens": 1064,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 833.61,
+      "context": 17.48,
+      "time_to_first_token": 6879.5,
+      "generation": 10547.49,
+      "total": 14742.16,
+      "verification": 3341.63
+     },
+     "warnings": []
+    },
+    {
+     "id": "q07",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "How long is paid parental leave for primary and secondary caregivers?",
+     "expected_answer": "26 weeks for primary caregivers and 8 weeks for secondary caregivers.",
+     "answer": "Primary caregivers receive 26 weeks of paid parental leave and secondary caregivers receive 8 weeks [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.9282,
+     "top_rerank_score": 0.9999247441131576,
+     "prompt_tokens": 795,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 736.14,
+      "context": 17.49,
+      "time_to_first_token": 651.2,
+      "generation": 3516.5,
+      "total": 6818.95,
+      "verification": 2547.94
+     },
+     "warnings": []
+    },
+    {
+     "id": "q08",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "What is the yearly learning budget per employee?",
+     "expected_answer": "1,200 euros per year.",
+     "answer": "The yearly learning budget per employee is 1,200 euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8091,
+     "top_rerank_score": 0.9971759212368733,
+     "prompt_tokens": 843,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 756.12,
+      "context": 8.24,
+      "time_to_first_token": 2854.62,
+      "generation": 5243.73,
+      "total": 8516.22,
+      "verification": 2506.37
+     },
+     "warnings": []
+    },
+    {
+     "id": "q09",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "How is approved overtime compensated?",
+     "expected_answer": "With time off in lieu: 1.5 hours for every hour worked.",
+     "answer": "Approved overtime is compensated with time off in lieu at a rate of 1.5 hours for every hour worked [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8034,
+     "top_rerank_score": 0.9515336924994248,
+     "prompt_tokens": 1057,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 691.66,
+      "context": 9.28,
+      "time_to_first_token": 8085.36,
+      "generation": 11553.62,
+      "total": 15256.0,
+      "verification": 3000.07
+     },
+     "warnings": []
+    },
+    {
+     "id": "q10",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "Which tool do I use to submit expenses, and how long do I have?",
+     "expected_answer": "The Ledgerline expense tool, within 30 days of purchase.",
+     "answer": "You use the Ledgerline expense tool to submit expenses, and you must submit them within 30 days of purchase [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8139,
+     "top_rerank_score": 0.950400132519052,
+     "prompt_tokens": 806,
+     "completion_tokens": 29,
+     "timings_ms": {
+      "retrieval": 762.34,
+      "context": 8.17,
+      "time_to_first_token": 2466.96,
+      "generation": 5905.58,
+      "total": 9449.07,
+      "verification": 2772.05
+     },
+     "warnings": []
+    },
+    {
+     "id": "q11",
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "question": "Can I accept a gift from a supplier worth 80 euros?",
+     "expected_answer": "No: gifts worth more than 50 euros must be declared and may not be accepted.",
+     "answer": "No, you cannot accept a gift from a supplier worth 80 euros. Gifts from suppliers worth more than 50 euros must be declared to the compliance team and may not be accepted [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [
+      "80"
+     ],
+     "uncited_sentences": [
+      "No, you cannot accept a gift from a supplier worth 80 euros."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.9021,
+     "top_rerank_score": 0.9627113807632319,
+     "prompt_tokens": 895,
+     "completion_tokens": 44,
+     "timings_ms": {
+      "retrieval": 744.54,
+      "context": 9.91,
+      "time_to_first_token": 11164.02,
+      "generation": 16590.74,
+      "total": 20205.46,
+      "verification": 2857.72
+     },
+     "warnings": []
+    },
+    {
+     "id": "q12",
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "question": "Should I take the train or fly for a three-hour journey?",
+     "expected_answer": "The train: it is preferred for journeys under four hours.",
+     "answer": "Train travel is preferred over flying for journeys under four hours [Source 1]. Therefore, for a three-hour journey, you should take the train.",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Therefore, for a three-hour journey, you should take the train."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.9115,
+     "top_rerank_score": 0.01574938273563525,
+     "prompt_tokens": 1109,
+     "completion_tokens": 31,
+     "timings_ms": {
+      "retrieval": 762.15,
+      "context": 10.36,
+      "time_to_first_token": 16013.52,
+      "generation": 20044.77,
+      "total": 24286.07,
+      "verification": 3466.88
+     },
+     "warnings": []
+    },
+    {
+     "id": "q13",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "By how much did revenue grow in 2025?",
+     "expected_answer": "22 percent, to 148.6 million euros.",
+     "answer": "Revenue grew by 22 percent in 2025 [Source 2].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8011,
+     "top_rerank_score": 0.9901385245589819,
+     "prompt_tokens": 914,
+     "completion_tokens": 19,
+     "timings_ms": {
+      "retrieval": 401.54,
+      "context": 10.83,
+      "time_to_first_token": 9428.25,
+      "generation": 11712.99,
+      "total": 15099.33,
+      "verification": 2972.95
+     },
+     "warnings": []
+    },
+    {
+     "id": "q14",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Which region grew fastest, and why?",
+     "expected_answer": "North America (+41 percent), after the Toronto service hub opened in April.",
+     "answer": "North America grew fastest, with revenue rising 41 percent after the opening of the Toronto service hub in April [Source 1]. This expansion likely contributed to the significant revenue growth in that region [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [
+      "This expansion likely contributed to the significant revenue growth in that region."
+     ],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.6787,
+     "top_rerank_score": 0.845515371796017,
+     "prompt_tokens": 1005,
+     "completion_tokens": 45,
+     "timings_ms": {
+      "retrieval": 441.5,
+      "context": 9.38,
+      "time_to_first_token": 14218.61,
+      "generation": 20605.24,
+      "total": 24363.14,
+      "verification": 3305.67
+     },
+     "warnings": []
+    },
+    {
+     "id": "q15",
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "question": "What was Asia-Pacific revenue in 2025?",
+     "expected_answer": "26.8 million euros (18 percent of the total).",
+     "answer": "Asia-Pacific revenue in 2025 was 26.8 million euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8254,
+     "top_rerank_score": 0.9508983739540322,
+     "prompt_tokens": 913,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 1534.58,
+      "context": 13.48,
+      "time_to_first_token": 10416.09,
+      "generation": 13604.99,
+      "total": 18031.75,
+      "verification": 2877.45
+     },
+     "warnings": []
+    },
+    {
+     "id": "q16",
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "question": "How many engineers did Halvard have at the end of 2025?",
+     "expected_answer": "251 (up from 198 in 2024).",
+     "answer": "Halvard had 251 engineers at the end of 2025 [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8862,
+     "top_rerank_score": 0.9985097406283558,
+     "prompt_tokens": 918,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 791.95,
+      "context": 9.75,
+      "time_to_first_token": 11127.04,
+      "generation": 13691.56,
+      "total": 17370.9,
+      "verification": 2876.43
+     },
+     "warnings": []
+    },
+    {
+     "id": "q17",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "How many employees did the company have at year end?",
+     "expected_answer": "612 employees.",
+     "answer": "The company had 612 employees at year end [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7837,
+     "top_rerank_score": 0.9955150996815636,
+     "prompt_tokens": 871,
+     "completion_tokens": 17,
+     "timings_ms": {
+      "retrieval": 717.49,
+      "context": 10.51,
+      "time_to_first_token": 2786.99,
+      "generation": 4781.0,
+      "total": 8141.31,
+      "verification": 2631.39
+     },
+     "warnings": []
+    },
+    {
+     "id": "q18",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "What are the main business risks?",
+     "expected_answer": "Dependence on a single gearbox supplier, rising semiconductor prices and slower growth in European logistics.",
+     "answer": "The main business risks are dependence on a single supplier for precision gearboxes, rising semiconductor prices, and slower growth in European logistics [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7096,
+     "top_rerank_score": 0.7931198390937345,
+     "prompt_tokens": 1111,
+     "completion_tokens": 31,
+     "timings_ms": {
+      "retrieval": 826.33,
+      "context": 16.11,
+      "time_to_first_token": 15619.68,
+      "generation": 19496.64,
+      "total": 23659.05,
+      "verification": 3318.5
+     },
+     "warnings": []
+    },
+    {
+     "id": "q19",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Until when will spare parts for the Heron arm be available?",
+     "expected_answer": "Until 2030.",
+     "answer": "Spare parts for the Heron arm will remain available until 2030 [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8594,
+     "top_rerank_score": 0.9998427356774162,
+     "prompt_tokens": 855,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 752.63,
+      "context": 10.59,
+      "time_to_first_token": 3421.33,
+      "generation": 5934.78,
+      "total": 9672.96,
+      "verification": 2974.0
+     },
+     "warnings": []
+    },
+    {
+     "id": "q20",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "How much was spent on research and development?",
+     "expected_answer": "17.9 million euros, 12 percent of revenue.",
+     "answer": "Research and development spending was 17.9 million euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7718,
+     "top_rerank_score": 0.988185588096651,
+     "prompt_tokens": 873,
+     "completion_tokens": 18,
+     "timings_ms": {
+      "retrieval": 357.01,
+      "context": 8.92,
+      "time_to_first_token": 3520.89,
+      "generation": 5523.85,
+      "total": 8549.37,
+      "verification": 2658.6
+     },
+     "warnings": []
+    },
+    {
+     "id": "q21",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Where will the new production line be opened?",
+     "expected_answer": "In Brno.",
+     "answer": "The new production line will be opened in Brno [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7824,
+     "top_rerank_score": 0.6794017843967288,
+     "prompt_tokens": 1074,
+     "completion_tokens": 16,
+     "timings_ms": {
+      "retrieval": 928.58,
+      "context": 9.42,
+      "time_to_first_token": 14720.19,
+      "generation": 16828.32,
+      "total": 21169.23,
+      "verification": 3401.59
+     },
+     "warnings": []
+    },
+    {
+     "id": "q22",
+     "tags": [
+      "code",
+      "md"
+     ],
+     "question": "What does error E-217 mean?",
+     "expected_answer": "Communication with the controller was lost; check the cable and restart the controller.",
+     "answer": "Error E-217 means communication with the controller was lost. Check the controller cable and restart the controller [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Error E-217 means communication with the controller was lost."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8269,
+     "top_rerank_score": 0.9995865926832735,
+     "prompt_tokens": 1171,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 880.37,
+      "context": 11.94,
+      "time_to_first_token": 18543.82,
+      "generation": 23866.4,
+      "total": 28685.9,
+      "verification": 3923.38
+     },
+     "warnings": []
+    },
+    {
+     "id": "q23",
+     "tags": [
+      "code",
+      "md"
+     ],
+     "question": "What should I do after an E-412 error?",
+     "expected_answer": "Do not restart the arm; contact Halvard service (encoder fault).",
+     "answer": "After an E-412 error, do not restart the arm; contact Halvard service [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8108,
+     "top_rerank_score": 0.9147037245565235,
+     "prompt_tokens": 1147,
+     "completion_tokens": 25,
+     "timings_ms": {
+      "retrieval": 1009.98,
+      "context": 14.81,
+      "time_to_first_token": 13218.5,
+      "generation": 20030.68,
+      "total": 28630.99,
+      "verification": 7573.33
+     },
+     "warnings": []
+    },
+    {
+     "id": "q24",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "What is the maximum payload of the Kestrel arm?",
+     "expected_answer": "12 kg.",
+     "answer": "The maximum payload of the Kestrel arm is 12 kg [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8903,
+     "top_rerank_score": 0.9998783160542586,
+     "prompt_tokens": 944,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 1589.76,
+      "context": 13.65,
+      "time_to_first_token": 8851.9,
+      "generation": 18763.03,
+      "total": 26191.12,
+      "verification": 5821.17
+     },
+     "warnings": []
+    },
+    {
+     "id": "q25",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "How often should the gearbox lubricant be replaced?",
+     "expected_answer": "Every 8,000 operating hours or every two years, whichever comes first.",
+     "answer": "The gearbox lubricant should be replaced every 8,000 operating hours or every two years, whichever comes first [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8493,
+     "top_rerank_score": 0.9997295925171158,
+     "prompt_tokens": 783,
+     "completion_tokens": 30,
+     "timings_ms": {
+      "retrieval": 1796.78,
+      "context": 26.44,
+      "time_to_first_token": 1054.66,
+      "generation": 7453.93,
+      "total": 14153.46,
+      "verification": 4875.16
+     },
+     "warnings": []
+    },
+    {
+     "id": "q26",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "At what contact force does the arm stop?",
+     "expected_answer": "Above 150 newtons.",
+     "answer": "The arm stops automatically when contact force exceeds 150 newtons [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7596,
+     "top_rerank_score": 0.9991772660421485,
+     "prompt_tokens": 941,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 1521.63,
+      "context": 11.93,
+      "time_to_first_token": 5670.85,
+      "generation": 8530.27,
+      "total": 13744.14,
+      "verification": 3676.41
+     },
+     "warnings": []
+    },
+    {
+     "id": "q27",
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "question": "How long is the warranty on the Kestrel?",
+     "expected_answer": "36 months from delivery, parts and labour.",
+     "answer": "The warranty on the Kestrel is 36 months from delivery [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8971,
+     "top_rerank_score": 0.9998981078732662,
+     "prompt_tokens": 938,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 1443.03,
+      "context": 19.25,
+      "time_to_first_token": 7170.83,
+      "generation": 11162.74,
+      "total": 17434.01,
+      "verification": 4807.47
+     },
+     "warnings": []
+    },
+    {
+     "id": "q28",
+     "tags": [
+      "trap",
+      "txt"
+     ],
+     "question": "How often do I have to change my password?",
+     "expected_answer": "Only when there is a sign of compromise; there is no scheduled rotation.",
+     "answer": "Passwords must be changed only when there is a sign of compromise; there is no scheduled rotation [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7149,
+     "top_rerank_score": 0.006525469446259452,
+     "prompt_tokens": 977,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 1529.17,
+      "context": 13.12,
+      "time_to_first_token": 1138.46,
+      "generation": 6941.51,
+      "total": 13483.49,
+      "verification": 4993.34
+     },
+     "warnings": []
+    },
+    {
+     "id": "q29",
+     "tags": [
+      "number",
+      "txt"
+     ],
+     "question": "What is the minimum password length?",
+     "expected_answer": "14 characters.",
+     "answer": "The minimum password length is 14 characters [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [
+      "The minimum password length is 14 characters."
+     ],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8432,
+     "top_rerank_score": 0.0789737184007896,
+     "prompt_tokens": 1070,
+     "completion_tokens": 15,
+     "timings_ms": {
+      "retrieval": 1173.52,
+      "context": 16.68,
+      "time_to_first_token": 1158.47,
+      "generation": 4160.82,
+      "total": 9815.94,
+      "verification": 4462.15
+     },
+     "warnings": []
+    },
+    {
+     "id": "q30",
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "question": "How quickly must a security incident be reported?",
+     "expected_answer": "Within one hour.",
+     "answer": "A suspected security incident must be reported to the security team within one hour [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8463,
+     "top_rerank_score": 0.7084834403345664,
+     "prompt_tokens": 1068,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 981.06,
+      "context": 12.05,
+      "time_to_first_token": 11206.75,
+      "generation": 13663.17,
+      "total": 18608.1,
+      "verification": 3950.04
+     },
+     "warnings": []
+    },
+    {
+     "id": "q31",
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "question": "How is customer robot telemetry classified?",
+     "expected_answer": "Confidential.",
+     "answer": "Customer robot telemetry is classified as Confidential [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8484,
+     "top_rerank_score": 0.9833143889406303,
+     "prompt_tokens": 1043,
+     "completion_tokens": 13,
+     "timings_ms": {
+      "retrieval": 1435.8,
+      "context": 13.58,
+      "time_to_first_token": 9470.57,
+      "generation": 11588.01,
+      "total": 16449.85,
+      "verification": 3410.57
+     },
+     "warnings": []
+    },
+    {
+     "id": "q32",
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "question": "When are salaries paid?",
+     "expected_answer": "On the 25th of each month (earlier if it falls on a weekend).",
+     "answer": "Salaries are paid on the 25th of each month. If the 25th falls on a weekend, payment is made on the last working day before it [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Salaries are paid on the 25th of each month."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7961,
+     "top_rerank_score": 0.9995754544825071,
+     "prompt_tokens": 806,
+     "completion_tokens": 41,
+     "timings_ms": {
+      "retrieval": 366.27,
+      "context": 11.48,
+      "time_to_first_token": 3365.58,
+      "generation": 8696.32,
+      "total": 12023.22,
+      "verification": 2947.64
+     },
+     "warnings": []
+    },
+    {
+     "id": "q33",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "How much does Halvard contribute to the pension plan?",
+     "expected_answer": "6 percent of base salary, plus matching of employee contributions up to another 3 percent.",
+     "answer": "Halvard contributes 6 percent of base salary to the company pension plan [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 0.5,
+     "correct": false,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8107,
+     "top_rerank_score": 0.9982295039860591,
+     "prompt_tokens": 831,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 973.42,
+      "context": 30.4,
+      "time_to_first_token": 3017.22,
+      "generation": 5258.27,
+      "total": 9206.82,
+      "verification": 2943.03
+     },
+     "warnings": []
+    },
+    {
+     "id": "q34",
+     "tags": [
+      "multi-document"
+     ],
+     "question": "What equipment does a new starter receive, and do they get a buddy?",
+     "expected_answer": "A laptop and a monitor on the first day, and an onboarding buddy from another team for three months.",
+     "answer": "A new starter receives a laptop and a monitor on their first day [Source 2]. Yes, every new starter is paired with an onboarding buddy from another team for their first three months [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2,
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.7587,
+     "top_rerank_score": 0.6242636990592466,
+     "prompt_tokens": 847,
+     "completion_tokens": 44,
+     "timings_ms": {
+      "retrieval": 789.83,
+      "context": 10.67,
+      "time_to_first_token": 4761.87,
+      "generation": 10263.74,
+      "total": 14154.42,
+      "verification": 3088.88
+     },
+     "warnings": []
+    },
+    {
+     "id": "q35",
+     "tags": [
+      "multi-document"
+     ],
+     "question": "How must work laptops be protected, and how often are they replaced?",
+     "expected_answer": "Full-disk encryption and automatic lock after five minutes; replaced every four years.",
+     "answer": "Work laptops must use full-disk encryption and lock automatically after five minutes of inactivity [Source 2]. Laptops are replaced every four years, or earlier if repair is not economical [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2,
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": "supported",
+     "unsupported_claims": [],
+     "answer_relevance": 0.8496,
+     "top_rerank_score": 0.9301819598204625,
+     "prompt_tokens": 1018,
+     "completion_tokens": 43,
+     "timings_ms": {
+      "retrieval": 819.56,
+      "context": 13.02,
+      "time_to_first_token": 7412.69,
+      "generation": 13712.42,
+      "total": 17775.77,
+      "verification": 3229.01
+     },
+     "warnings": []
+    },
+    {
+     "id": "q36",
+     "tags": [
+      "scope",
+      "pdf"
+     ],
+     "question": "How many vacation days do contractors get?",
+     "expected_answer": "The handbook does not say: contractors are covered by their individual agreements.",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": false,
+     "key_fact_recall": 0.0,
+     "correct": false,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": 0.0,
+     "context_recall": 0.0,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.01490952886799313,
+     "prompt_tokens": 819,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 720.73,
+      "context": 9.75,
+      "time_to_first_token": 9616.53,
+      "generation": 10040.44,
+      "total": 10771.7
+     },
+     "warnings": []
+    },
+    {
+     "id": "q37",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "What is the dress code at Halvard?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.8131896246852137,
+     "prompt_tokens": 1093,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 1475.46,
+      "context": 42.06,
+      "time_to_first_token": 12026.52,
+      "generation": 12577.53,
+      "total": 14097.28
+     },
+     "warnings": []
+    },
+    {
+     "id": "q38",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "Who is the CEO of Halvard Robotics?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.9649653429481091,
+     "prompt_tokens": 860,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 1073.09,
+      "context": 23.4,
+      "time_to_first_token": 14650.18,
+      "generation": 14965.87,
+      "total": 16063.39
+     },
+     "warnings": []
+    },
+    {
+     "id": "q39",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "How much does a Kestrel arm cost?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.9887371024160514,
+     "prompt_tokens": 930,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 931.3,
+      "context": 19.5,
+      "time_to_first_token": 7715.27,
+      "generation": 8003.59,
+      "total": 8956.28
+     },
+     "warnings": []
+    },
+    {
+     "id": "q40",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "What was the company's revenue in 2023?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.9494453795370006,
+     "prompt_tokens": 914,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 2206.65,
+      "context": 17.66,
+      "time_to_first_token": 13661.16,
+      "generation": 14025.36,
+      "total": 16250.98
+     },
+     "warnings": []
+    },
+    {
+     "id": "q41",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "Is there a company car scheme?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "insufficient_evidence",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 0,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.00031298233078009104,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "timings_ms": {
+      "retrieval": 976.54,
+      "total": 976.58
+     },
+     "warnings": []
+    },
+    {
+     "id": "q42",
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "question": "What is the capital of Australia?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "insufficient_evidence",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 0,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 1.6900159062772452e-05,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "timings_ms": {
+      "retrieval": 899.39,
+      "total": 899.41
+     },
+     "warnings": []
+    },
+    {
+     "id": "q43",
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "question": "How do I bake sourdough bread?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "insufficient_evidence",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 0,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 1.6126841324635336e-05,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "timings_ms": {
+      "retrieval": 874.41,
+      "total": 874.44
+     },
+     "warnings": []
+    }
+   ]
+  },
+  {
+   "name": "no reranking",
+   "variant": {
+    "name": "no reranking",
+    "index": {
+     "chunking": {
+      "strategy": "structure",
+      "size_unit": "tokens",
+      "chunk_size": 256,
+      "chunk_overlap": 32,
+      "min_chunk_size": 32,
+      "max_chunk_size": 480,
+      "semantic_breakpoint_percentile": 90.0,
+      "semantic_buffer_size": 1
+     },
+     "embedding_model": null,
+     "contextual_headers": null
+    },
+    "mode": null,
+    "rerank": false,
+    "generation": {}
+   },
+   "index": "structure/256+32",
+   "llm_model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "generation": {
+    "context_tokens": 1000,
+    "max_sources": 6,
+    "retrieval_top_k": 10,
+    "max_answer_tokens": 400,
+    "temperature": 0.1,
+    "min_rerank_score": 0.003,
+    "verify": false,
+    "verify_max_tokens": 150
+   },
+   "summary": {
+    "answerable": {
+     "n": 36,
+     "answered": 35,
+     "accuracy": 0.9444,
+     "key_fact_recall": 0.9583,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.176,
+     "context_recall": 1.0,
+     "answer_relevance": 0.8083,
+     "false_refusals": 1
+    },
+    "unanswerable": {
+     "n": 7,
+     "refused": 7,
+     "refusal_reasons": {
+      "model_declined": 7
+     }
+    },
+    "refusal_decision_accuracy": 0.9767,
+    "grounding_vs_correctness": {
+     "grounded": {
+      "correct": 30,
+      "incorrect": 1
+     },
+     "partially_grounded": {
+      "correct": 4
+     }
+    },
+    "verification_vs_correctness": {},
+    "latency_ms": {
+     "total_p50": 19411.75,
+     "total_p95": 31816.76,
+     "first_token_p50": 16301.79
+    },
+    "prompt_tokens_mean": 954.6047
+   },
+   "questions": [
+    {
+     "id": "q01",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "How many days of paid annual leave does each employee get?",
+     "expected_answer": "27 days per year, in addition to public holidays.",
+     "answer": "Each employee is entitled to 27 days of paid annual leave per year [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8724,
+     "top_rerank_score": null,
+     "prompt_tokens": 799,
+     "completion_tokens": 21,
+     "timings_ms": {
+      "retrieval": 37.52,
+      "context": 15.36,
+      "time_to_first_token": 9234.61,
+      "generation": 11575.29,
+      "total": 11629.84
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q02",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "How much holiday are staff given each year?",
+     "expected_answer": "27 days of paid annual leave.",
+     "answer": "Staff are given 27 days of paid annual leave each year, in addition to public holidays [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8193,
+     "top_rerank_score": null,
+     "prompt_tokens": 819,
+     "completion_tokens": 25,
+     "timings_ms": {
+      "retrieval": 32.49,
+      "context": 10.91,
+      "time_to_first_token": 7282.11,
+      "generation": 10560.73,
+      "total": 10605.23
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q03",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "Until when can carried-over leave days be used?",
+     "expected_answer": "Until 31 March; after that they expire.",
+     "answer": "Carried-over leave days must be taken by 31 March, after which they expire [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8023,
+     "top_rerank_score": null,
+     "prompt_tokens": 1030,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 29.98,
+      "context": 18.22,
+      "time_to_first_token": 21504.55,
+      "generation": 26880.17,
+      "total": 26930.12
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q04",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "What is the hotel limit per night in Paris?",
+     "expected_answer": "220 euros per night.",
+     "answer": "The hotel cost reimbursement limit per night in Paris is 220 euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8599,
+     "top_rerank_score": null,
+     "prompt_tokens": 881,
+     "completion_tokens": 21,
+     "timings_ms": {
+      "retrieval": 52.31,
+      "context": 16.15,
+      "time_to_first_token": 26975.75,
+      "generation": 32931.8,
+      "total": 33006.12
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q05",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "How many days a week can I work from home?",
+     "expected_answer": "Up to three days per week.",
+     "answer": "Employees may work remotely up to three days per week [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.736,
+     "top_rerank_score": null,
+     "prompt_tokens": 850,
+     "completion_tokens": 16,
+     "timings_ms": {
+      "retrieval": 93.76,
+      "context": 78.86,
+      "time_to_first_token": 11835.89,
+      "generation": 13800.78,
+      "total": 13975.72
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q06",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "When must I tell my manager that I am sick?",
+     "expected_answer": "Before 09:30 on the first day of absence.",
+     "answer": "You must tell your manager before 09:30 on the first day of absence if you are ill [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8214,
+     "top_rerank_score": null,
+     "prompt_tokens": 1070,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 48.35,
+      "context": 27.99,
+      "time_to_first_token": 9093.69,
+      "generation": 13361.03,
+      "total": 13439.91
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q07",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "How long is paid parental leave for primary and secondary caregivers?",
+     "expected_answer": "26 weeks for primary caregivers and 8 weeks for secondary caregivers.",
+     "answer": "Primary caregivers receive 26 weeks of paid parental leave and secondary caregivers receive 8 weeks [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.9282,
+     "top_rerank_score": null,
+     "prompt_tokens": 999,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 34.36,
+      "context": 14.81,
+      "time_to_first_token": 11307.76,
+      "generation": 15353.16,
+      "total": 15404.07
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q08",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "What is the yearly learning budget per employee?",
+     "expected_answer": "1,200 euros per year.",
+     "answer": "The yearly learning budget per employee is 1,200 euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8091,
+     "top_rerank_score": null,
+     "prompt_tokens": 843,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 82.48,
+      "context": 29.0,
+      "time_to_first_token": 12731.38,
+      "generation": 16607.1,
+      "total": 16720.91
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q09",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "How is approved overtime compensated?",
+     "expected_answer": "With time off in lieu: 1.5 hours for every hour worked.",
+     "answer": "Approved overtime is compensated with time off in lieu at a rate of 1.5 hours for every hour worked [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8034,
+     "top_rerank_score": null,
+     "prompt_tokens": 1057,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 74.61,
+      "context": 20.18,
+      "time_to_first_token": 25861.04,
+      "generation": 31298.29,
+      "total": 31395.57
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q10",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "Which tool do I use to submit expenses, and how long do I have?",
+     "expected_answer": "The Ledgerline expense tool, within 30 days of purchase.",
+     "answer": "You use the Ledgerline expense tool to submit expenses, and you must do so within 30 days of purchase [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7936,
+     "top_rerank_score": null,
+     "prompt_tokens": 1059,
+     "completion_tokens": 29,
+     "timings_ms": {
+      "retrieval": 44.38,
+      "context": 20.48,
+      "time_to_first_token": 18290.78,
+      "generation": 24333.6,
+      "total": 24401.67
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q11",
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "question": "Can I accept a gift from a supplier worth 80 euros?",
+     "expected_answer": "No: gifts worth more than 50 euros must be declared and may not be accepted.",
+     "answer": "No, you cannot accept a gift from a supplier worth 80 euros. Gifts from suppliers worth more than 50 euros must be declared to the compliance team and may not be accepted [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "No, you cannot accept a gift from a supplier worth 80 euros."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.9021,
+     "top_rerank_score": null,
+     "prompt_tokens": 895,
+     "completion_tokens": 44,
+     "timings_ms": {
+      "retrieval": 50.38,
+      "context": 18.33,
+      "time_to_first_token": 18400.86,
+      "generation": 26574.86,
+      "total": 26646.24
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q12",
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "question": "Should I take the train or fly for a three-hour journey?",
+     "expected_answer": "The train: it is preferred for journeys under four hours.",
+     "answer": "For a three-hour journey, train travel is preferred over flying [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.839,
+     "top_rerank_score": null,
+     "prompt_tokens": 1035,
+     "completion_tokens": 18,
+     "timings_ms": {
+      "retrieval": 85.97,
+      "context": 54.02,
+      "time_to_first_token": 25443.05,
+      "generation": 28904.93,
+      "total": 29047.53
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q13",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "By how much did revenue grow in 2025?",
+     "expected_answer": "22 percent, to 148.6 million euros.",
+     "answer": "Revenue grew by 22 percent in 2025 [Source 3].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      3
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7982,
+     "top_rerank_score": null,
+     "prompt_tokens": 914,
+     "completion_tokens": 19,
+     "timings_ms": {
+      "retrieval": 54.49,
+      "context": 27.5,
+      "time_to_first_token": 898.85,
+      "generation": 3741.68,
+      "total": 3825.13
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q14",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Which region grew fastest, and why?",
+     "expected_answer": "North America (+41 percent), after the Toronto service hub opened in April.",
+     "answer": "North America grew fastest, with revenue rising 41 percent after the opening of the Toronto service hub in April [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.5851,
+     "top_rerank_score": null,
+     "prompt_tokens": 952,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 32.08,
+      "context": 13.42,
+      "time_to_first_token": 17150.21,
+      "generation": 26481.43,
+      "total": 26528.68
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q15",
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "question": "What was Asia-Pacific revenue in 2025?",
+     "expected_answer": "26.8 million euros (18 percent of the total).",
+     "answer": "Asia-Pacific revenue in 2025 was 26.8 million euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8254,
+     "top_rerank_score": null,
+     "prompt_tokens": 913,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 133.8,
+      "context": 28.0,
+      "time_to_first_token": 22746.84,
+      "generation": 26888.25,
+      "total": 27052.0
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q16",
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "question": "How many engineers did Halvard have at the end of 2025?",
+     "expected_answer": "251 (up from 198 in 2024).",
+     "answer": "Halvard had 251 engineers at the end of 2025 [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8862,
+     "top_rerank_score": null,
+     "prompt_tokens": 907,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 65.86,
+      "context": 24.48,
+      "time_to_first_token": 26355.3,
+      "generation": 31771.05,
+      "total": 31863.56
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q17",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "How many employees did the company have at year end?",
+     "expected_answer": "612 employees.",
+     "answer": "The company had 612 employees at year end [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7837,
+     "top_rerank_score": null,
+     "prompt_tokens": 887,
+     "completion_tokens": 17,
+     "timings_ms": {
+      "retrieval": 44.52,
+      "context": 24.79,
+      "time_to_first_token": 16099.83,
+      "generation": 19609.45,
+      "total": 19680.53
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q18",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "What are the main business risks?",
+     "expected_answer": "Dependence on a single gearbox supplier, rising semiconductor prices and slower growth in European logistics.",
+     "answer": "The main business risks are dependence on a single supplier for precision gearboxes, rising semiconductor prices, and slower growth in European logistics [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7096,
+     "top_rerank_score": null,
+     "prompt_tokens": 943,
+     "completion_tokens": 31,
+     "timings_ms": {
+      "retrieval": 178.36,
+      "context": 71.18,
+      "time_to_first_token": 23132.87,
+      "generation": 28679.14,
+      "total": 28930.76
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q19",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Until when will spare parts for the Heron arm be available?",
+     "expected_answer": "Until 2030.",
+     "answer": "Spare parts for the Heron arm will remain available until 2030 [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8594,
+     "top_rerank_score": null,
+     "prompt_tokens": 895,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 61.59,
+      "context": 25.52,
+      "time_to_first_token": 13573.55,
+      "generation": 17255.0,
+      "total": 17343.72
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q20",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "How much was spent on research and development?",
+     "expected_answer": "17.9 million euros, 12 percent of revenue.",
+     "answer": "17.9 million euros [Source 2].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.573,
+     "top_rerank_score": null,
+     "prompt_tokens": 905,
+     "completion_tokens": 12,
+     "timings_ms": {
+      "retrieval": 35.26,
+      "context": 13.3,
+      "time_to_first_token": 20363.6,
+      "generation": 23061.66,
+      "total": 23111.95
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q21",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Where will the new production line be opened?",
+     "expected_answer": "In Brno.",
+     "answer": "The new production line will be opened in Brno [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7824,
+     "top_rerank_score": null,
+     "prompt_tokens": 832,
+     "completion_tokens": 16,
+     "timings_ms": {
+      "retrieval": 82.85,
+      "context": 22.48,
+      "time_to_first_token": 21878.42,
+      "generation": 24141.39,
+      "total": 24248.35
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q22",
+     "tags": [
+      "code",
+      "md"
+     ],
+     "question": "What does error E-217 mean?",
+     "expected_answer": "Communication with the controller was lost; check the cable and restart the controller.",
+     "answer": "Error E-217 means communication with the controller was lost. Check the controller cable and restart the controller [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Error E-217 means communication with the controller was lost."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8269,
+     "top_rerank_score": null,
+     "prompt_tokens": 1175,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 38.05,
+      "context": 24.6,
+      "time_to_first_token": 16504.88,
+      "generation": 21714.42,
+      "total": 21780.71
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q23",
+     "tags": [
+      "code",
+      "md"
+     ],
+     "question": "What should I do after an E-412 error?",
+     "expected_answer": "Do not restart the arm; contact Halvard service (encoder fault).",
+     "answer": "After an E-412 error, do not restart the arm; contact Halvard service [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8108,
+     "top_rerank_score": null,
+     "prompt_tokens": 1141,
+     "completion_tokens": 25,
+     "timings_ms": {
+      "retrieval": 39.02,
+      "context": 15.83,
+      "time_to_first_token": 12466.99,
+      "generation": 16209.07,
+      "total": 16266.05
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q24",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "What is the maximum payload of the Kestrel arm?",
+     "expected_answer": "12 kg.",
+     "answer": "The maximum payload of the Kestrel arm is 12 kg [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8903,
+     "top_rerank_score": null,
+     "prompt_tokens": 949,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 30.81,
+      "context": 13.95,
+      "time_to_first_token": 13636.59,
+      "generation": 16441.0,
+      "total": 16487.98
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q25",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "How often should the gearbox lubricant be replaced?",
+     "expected_answer": "Every 8,000 operating hours or every two years, whichever comes first.",
+     "answer": "The gearbox lubricant should be replaced every 8,000 operating hours or every two years, whichever comes first [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8493,
+     "top_rerank_score": null,
+     "prompt_tokens": 983,
+     "completion_tokens": 30,
+     "timings_ms": {
+      "retrieval": 36.33,
+      "context": 15.5,
+      "time_to_first_token": 835.6,
+      "generation": 5050.44,
+      "total": 5103.92
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q26",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "At what contact force does the arm stop?",
+     "expected_answer": "Above 150 newtons.",
+     "answer": "The arm stops automatically when contact force exceeds 150 newtons [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7596,
+     "top_rerank_score": null,
+     "prompt_tokens": 964,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 33.5,
+      "context": 13.86,
+      "time_to_first_token": 17029.39,
+      "generation": 20116.7,
+      "total": 20165.91
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q27",
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "question": "How long is the warranty on the Kestrel?",
+     "expected_answer": "36 months from delivery, parts and labour.",
+     "answer": "The warranty on the Kestrel is 36 months from delivery [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8971,
+     "top_rerank_score": null,
+     "prompt_tokens": 1039,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 44.2,
+      "context": 16.28,
+      "time_to_first_token": 959.88,
+      "generation": 4450.63,
+      "total": 4512.85
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q28",
+     "tags": [
+      "trap",
+      "txt"
+     ],
+     "question": "How often do I have to change my password?",
+     "expected_answer": "Only when there is a sign of compromise; there is no scheduled rotation.",
+     "answer": "Passwords must be changed only when there is a sign of compromise; there is no scheduled rotation [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7149,
+     "top_rerank_score": null,
+     "prompt_tokens": 1000,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 30.66,
+      "context": 16.84,
+      "time_to_first_token": 12316.56,
+      "generation": 18110.73,
+      "total": 18161.59
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q29",
+     "tags": [
+      "number",
+      "txt"
+     ],
+     "question": "What is the minimum password length?",
+     "expected_answer": "14 characters.",
+     "answer": "The minimum password length is 14 characters [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [
+      "The minimum password length is 14 characters."
+     ],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8432,
+     "top_rerank_score": null,
+     "prompt_tokens": 1067,
+     "completion_tokens": 15,
+     "timings_ms": {
+      "retrieval": 31.35,
+      "context": 14.59,
+      "time_to_first_token": 14735.09,
+      "generation": 17009.23,
+      "total": 17057.33
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q30",
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "question": "How quickly must a security incident be reported?",
+     "expected_answer": "Within one hour.",
+     "answer": "A suspected security incident must be reported to the security team within one hour [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8463,
+     "top_rerank_score": null,
+     "prompt_tokens": 1101,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 35.11,
+      "context": 15.01,
+      "time_to_first_token": 18224.57,
+      "generation": 21351.95,
+      "total": 21404.43
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q31",
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "question": "How is customer robot telemetry classified?",
+     "expected_answer": "Confidential.",
+     "answer": "Customer robot telemetry is classified as Confidential [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8484,
+     "top_rerank_score": null,
+     "prompt_tokens": 1021,
+     "completion_tokens": 13,
+     "timings_ms": {
+      "retrieval": 40.29,
+      "context": 15.17,
+      "time_to_first_token": 16732.29,
+      "generation": 19354.15,
+      "total": 19411.75
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q32",
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "question": "When are salaries paid?",
+     "expected_answer": "On the 25th of each month (earlier if it falls on a weekend).",
+     "answer": "Salaries are paid on the 25th of each month. If the 25th falls on a weekend, payment is made on the last working day before it [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Salaries are paid on the 25th of each month."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7961,
+     "top_rerank_score": null,
+     "prompt_tokens": 856,
+     "completion_tokens": 41,
+     "timings_ms": {
+      "retrieval": 51.75,
+      "context": 17.64,
+      "time_to_first_token": 21724.97,
+      "generation": 28351.67,
+      "total": 28422.96
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q33",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "How much does Halvard contribute to the pension plan?",
+     "expected_answer": "6 percent of base salary, plus matching of employee contributions up to another 3 percent.",
+     "answer": "Halvard contributes 6 percent of base salary to the company pension plan [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 0.5,
+     "correct": false,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8107,
+     "top_rerank_score": null,
+     "prompt_tokens": 872,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 48.96,
+      "context": 22.95,
+      "time_to_first_token": 29046.0,
+      "generation": 32632.82,
+      "total": 32706.44
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q34",
+     "tags": [
+      "multi-document"
+     ],
+     "question": "What equipment does a new starter receive, and do they get a buddy?",
+     "expected_answer": "A laptop and a monitor on the first day, and an onboarding buddy from another team for three months.",
+     "answer": "A new starter receives a laptop and a monitor on their first day [Source 2]. Yes, every new starter is paired with an onboarding buddy from another team for their first three months [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2,
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7587,
+     "top_rerank_score": null,
+     "prompt_tokens": 776,
+     "completion_tokens": 44,
+     "timings_ms": {
+      "retrieval": 51.26,
+      "context": 27.11,
+      "time_to_first_token": 10706.57,
+      "generation": 18168.56,
+      "total": 18248.31
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q35",
+     "tags": [
+      "multi-document"
+     ],
+     "question": "How must work laptops be protected, and how often are they replaced?",
+     "expected_answer": "Full-disk encryption and automatic lock after five minutes; replaced every four years.",
+     "answer": "Work laptops must use full-disk encryption and lock automatically after five minutes of inactivity [Source 2]. Laptops are replaced every four years, or earlier if repair is not economical [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2,
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8496,
+     "top_rerank_score": null,
+     "prompt_tokens": 1053,
+     "completion_tokens": 43,
+     "timings_ms": {
+      "retrieval": 48.47,
+      "context": 25.22,
+      "time_to_first_token": 16301.79,
+      "generation": 23514.94,
+      "total": 23592.1
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q36",
+     "tags": [
+      "scope",
+      "pdf"
+     ],
+     "question": "How many vacation days do contractors get?",
+     "expected_answer": "The handbook does not say: contractors are covered by their individual agreements.",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": false,
+     "key_fact_recall": 0.0,
+     "correct": false,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 783,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 59.0,
+      "context": 14.13,
+      "time_to_first_token": 11240.26,
+      "generation": 11490.12,
+      "total": 11564.4
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q37",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "What is the dress code at Halvard?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 1088,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 37.41,
+      "context": 18.31,
+      "time_to_first_token": 19286.22,
+      "generation": 19584.06,
+      "total": 19641.73
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q38",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "Who is the CEO of Halvard Robotics?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 1028,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 47.88,
+      "context": 15.87,
+      "time_to_first_token": 21144.73,
+      "generation": 21459.21,
+      "total": 21525.13
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q39",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "How much does a Kestrel arm cost?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 917,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 45.79,
+      "context": 15.89,
+      "time_to_first_token": 18043.05,
+      "generation": 18376.84,
+      "total": 18439.88
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q40",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "What was the company's revenue in 2023?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 898,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 57.37,
+      "context": 18.14,
+      "time_to_first_token": 8375.17,
+      "generation": 8668.93,
+      "total": 8745.71
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q41",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "Is there a company car scheme?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 1073,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 31.08,
+      "context": 20.66,
+      "time_to_first_token": 1067.3,
+      "generation": 1354.54,
+      "total": 1408.12
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q42",
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "question": "What is the capital of Australia?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 953,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 35.74,
+      "context": 16.71,
+      "time_to_first_token": 15120.96,
+      "generation": 15374.48,
+      "total": 15428.46
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    },
+    {
+     "id": "q43",
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "question": "How do I bake sourdough bread?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 6,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": null,
+     "prompt_tokens": 826,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 31.71,
+      "context": 12.62,
+      "time_to_first_token": 13134.43,
+      "generation": 13937.03,
+      "total": 13982.36
+     },
+     "warnings": [
+      "evidence_gate_disabled_without_reranking"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "context budget 500",
+   "variant": {
+    "name": "context budget 500",
+    "index": {
+     "chunking": {
+      "strategy": "structure",
+      "size_unit": "tokens",
+      "chunk_size": 256,
+      "chunk_overlap": 32,
+      "min_chunk_size": 32,
+      "max_chunk_size": 480,
+      "semantic_breakpoint_percentile": 90.0,
+      "semantic_buffer_size": 1
+     },
+     "embedding_model": null,
+     "contextual_headers": null
+    },
+    "mode": null,
+    "rerank": null,
+    "generation": {
+     "context_tokens": 500
+    }
+   },
+   "index": "structure/256+32",
+   "llm_model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+   "generation": {
+    "context_tokens": 500,
+    "max_sources": 6,
+    "retrieval_top_k": 10,
+    "max_answer_tokens": 400,
+    "temperature": 0.1,
+    "min_rerank_score": 0.003,
+    "verify": false,
+    "verify_max_tokens": 150
+   },
+   "summary": {
+    "answerable": {
+     "n": 36,
+     "answered": 35,
+     "accuracy": 0.9444,
+     "key_fact_recall": 0.9583,
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2468,
+     "context_recall": 0.9722,
+     "answer_relevance": 0.8216,
+     "false_refusals": 1
+    },
+    "unanswerable": {
+     "n": 7,
+     "refused": 7,
+     "refusal_reasons": {
+      "model_declined": 4,
+      "insufficient_evidence": 3
+     }
+    },
+    "refusal_decision_accuracy": 0.9767,
+    "grounding_vs_correctness": {
+     "grounded": {
+      "correct": 29,
+      "incorrect": 1
+     },
+     "partially_grounded": {
+      "correct": 5
+     }
+    },
+    "verification_vs_correctness": {},
+    "latency_ms": {
+     "total_p50": 10796.16,
+     "total_p95": 19222.33,
+     "first_token_p50": 7004.66
+    },
+    "prompt_tokens_mean": 757.35
+   },
+   "questions": [
+    {
+     "id": "q01",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "How many days of paid annual leave does each employee get?",
+     "expected_answer": "27 days per year, in addition to public holidays.",
+     "answer": "Each employee is entitled to 27 days of paid annual leave per year [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8724,
+     "top_rerank_score": 0.9996623339430931,
+     "prompt_tokens": 726,
+     "completion_tokens": 21,
+     "timings_ms": {
+      "retrieval": 2163.18,
+      "context": 45.22,
+      "time_to_first_token": 8359.83,
+      "generation": 11953.77,
+      "total": 14166.06
+     },
+     "warnings": []
+    },
+    {
+     "id": "q02",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "How much holiday are staff given each year?",
+     "expected_answer": "27 days of paid annual leave.",
+     "answer": "Staff are given 27 days of paid annual leave each year, in addition to public holidays [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8193,
+     "top_rerank_score": 0.5274216703520106,
+     "prompt_tokens": 710,
+     "completion_tokens": 25,
+     "timings_ms": {
+      "retrieval": 1345.13,
+      "context": 32.15,
+      "time_to_first_token": 4302.69,
+      "generation": 8813.83,
+      "total": 10193.04
+     },
+     "warnings": []
+    },
+    {
+     "id": "q03",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "Until when can carried-over leave days be used?",
+     "expected_answer": "Until 31 March; after that they expire.",
+     "answer": "Carried-over leave days must be taken by 31 March, after which they expire [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8023,
+     "top_rerank_score": 0.9888033751679316,
+     "prompt_tokens": 794,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 1239.44,
+      "context": 21.13,
+      "time_to_first_token": 6988.76,
+      "generation": 11001.8,
+      "total": 12264.19
+     },
+     "warnings": []
+    },
+    {
+     "id": "q04",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "What is the hotel limit per night in Paris?",
+     "expected_answer": "220 euros per night.",
+     "answer": "The hotel limit per night in Paris is 220 euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8977,
+     "top_rerank_score": 0.8471157411392981,
+     "prompt_tokens": 758,
+     "completion_tokens": 19,
+     "timings_ms": {
+      "retrieval": 1477.42,
+      "context": 33.03,
+      "time_to_first_token": 11142.62,
+      "generation": 14763.92,
+      "total": 16275.97
+     },
+     "warnings": []
+    },
+    {
+     "id": "q05",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "How many days a week can I work from home?",
+     "expected_answer": "Up to three days per week.",
+     "answer": "You can work from home up to three days per week [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8785,
+     "top_rerank_score": 0.8268796392170773,
+     "prompt_tokens": 773,
+     "completion_tokens": 17,
+     "timings_ms": {
+      "retrieval": 1106.56,
+      "context": 22.19,
+      "time_to_first_token": 15255.25,
+      "generation": 18127.9,
+      "total": 19257.93
+     },
+     "warnings": []
+    },
+    {
+     "id": "q06",
+     "tags": [
+      "paraphrase",
+      "pdf"
+     ],
+     "question": "When must I tell my manager that I am sick?",
+     "expected_answer": "Before 09:30 on the first day of absence.",
+     "answer": "You must inform your manager before 09:30 on the first day of absence if you are ill [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8055,
+     "top_rerank_score": 0.9764794999049715,
+     "prompt_tokens": 788,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 1041.94,
+      "context": 24.4,
+      "time_to_first_token": 2034.02,
+      "generation": 6190.25,
+      "total": 7257.9
+     },
+     "warnings": []
+    },
+    {
+     "id": "q07",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "How long is paid parental leave for primary and secondary caregivers?",
+     "expected_answer": "26 weeks for primary caregivers and 8 weeks for secondary caregivers.",
+     "answer": "Primary caregivers receive 26 weeks of paid parental leave and secondary caregivers receive 8 weeks [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.9282,
+     "top_rerank_score": 0.9999247441131576,
+     "prompt_tokens": 795,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 1132.73,
+      "context": 12.88,
+      "time_to_first_token": 10130.31,
+      "generation": 14488.31,
+      "total": 15635.28
+     },
+     "warnings": []
+    },
+    {
+     "id": "q08",
+     "tags": [
+      "number",
+      "pdf"
+     ],
+     "question": "What is the yearly learning budget per employee?",
+     "expected_answer": "1,200 euros per year.",
+     "answer": "The yearly learning budget per employee is 1,200 euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8091,
+     "top_rerank_score": 0.9971759212368733,
+     "prompt_tokens": 746,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 939.37,
+      "context": 20.78,
+      "time_to_first_token": 13866.91,
+      "generation": 17940.2,
+      "total": 18901.88
+     },
+     "warnings": []
+    },
+    {
+     "id": "q09",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "How is approved overtime compensated?",
+     "expected_answer": "With time off in lieu: 1.5 hours for every hour worked.",
+     "answer": "Approved overtime is compensated with time off in lieu at a rate of 1.5 hours for every hour worked [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8034,
+     "top_rerank_score": 0.9515336924994248,
+     "prompt_tokens": 779,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 1853.93,
+      "context": 34.08,
+      "time_to_first_token": 11318.49,
+      "generation": 15984.56,
+      "total": 17874.31
+     },
+     "warnings": []
+    },
+    {
+     "id": "q10",
+     "tags": [
+      "fact",
+      "pdf"
+     ],
+     "question": "Which tool do I use to submit expenses, and how long do I have?",
+     "expected_answer": "The Ledgerline expense tool, within 30 days of purchase.",
+     "answer": "You use the Ledgerline expense tool to submit expenses, and you must submit them within 30 days of purchase [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8139,
+     "top_rerank_score": 0.950400132519052,
+     "prompt_tokens": 733,
+     "completion_tokens": 29,
+     "timings_ms": {
+      "retrieval": 1227.59,
+      "context": 19.4,
+      "time_to_first_token": 5240.55,
+      "generation": 8889.39,
+      "total": 10137.46
+     },
+     "warnings": []
+    },
+    {
+     "id": "q11",
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "question": "Can I accept a gift from a supplier worth 80 euros?",
+     "expected_answer": "No: gifts worth more than 50 euros must be declared and may not be accepted.",
+     "answer": "No, you cannot accept a gift from a supplier worth 80 euros. Gifts from suppliers worth more than 50 euros must be declared to the compliance team and may not be accepted [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [
+      "80"
+     ],
+     "uncited_sentences": [
+      "No, you cannot accept a gift from a supplier worth 80 euros."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.9021,
+     "top_rerank_score": 0.9627113807632319,
+     "prompt_tokens": 751,
+     "completion_tokens": 44,
+     "timings_ms": {
+      "retrieval": 978.6,
+      "context": 21.49,
+      "time_to_first_token": 11090.17,
+      "generation": 16726.08,
+      "total": 17727.43
+     },
+     "warnings": []
+    },
+    {
+     "id": "q12",
+     "tags": [
+      "reasoning",
+      "pdf"
+     ],
+     "question": "Should I take the train or fly for a three-hour journey?",
+     "expected_answer": "The train: it is preferred for journeys under four hours.",
+     "answer": "Train travel is preferred over flying for journeys under four hours [Source 1]. Therefore, for a three-hour journey, you should take the train.",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Therefore, for a three-hour journey, you should take the train."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.9115,
+     "top_rerank_score": 0.01574938273563525,
+     "prompt_tokens": 758,
+     "completion_tokens": 31,
+     "timings_ms": {
+      "retrieval": 1030.65,
+      "context": 18.0,
+      "time_to_first_token": 9981.66,
+      "generation": 14419.73,
+      "total": 15469.55
+     },
+     "warnings": []
+    },
+    {
+     "id": "q13",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "By how much did revenue grow in 2025?",
+     "expected_answer": "22 percent, to 148.6 million euros.",
+     "answer": "Revenue grew by 22 percent in 2025 [Source 2].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8011,
+     "top_rerank_score": 0.9901385245589819,
+     "prompt_tokens": 730,
+     "completion_tokens": 19,
+     "timings_ms": {
+      "retrieval": 488.86,
+      "context": 26.08,
+      "time_to_first_token": 4413.64,
+      "generation": 21698.09,
+      "total": 22217.61
+     },
+     "warnings": []
+    },
+    {
+     "id": "q14",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Which region grew fastest, and why?",
+     "expected_answer": "North America (+41 percent), after the Toronto service hub opened in April.",
+     "answer": "North America grew fastest, with revenue rising 41 percent after the opening of the Toronto service hub in April [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.5851,
+     "top_rerank_score": 0.845515371796017,
+     "prompt_tokens": 743,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 861.11,
+      "context": 82.81,
+      "time_to_first_token": 1864.95,
+      "generation": 5780.29,
+      "total": 6725.58
+     },
+     "warnings": []
+    },
+    {
+     "id": "q15",
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "question": "What was Asia-Pacific revenue in 2025?",
+     "expected_answer": "26.8 million euros (18 percent of the total).",
+     "answer": "Asia-Pacific revenue in 2025 was 26.8 million euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8254,
+     "top_rerank_score": 0.9508983739540322,
+     "prompt_tokens": 729,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 901.83,
+      "context": 35.1,
+      "time_to_first_token": 5725.87,
+      "generation": 8391.53,
+      "total": 9329.46
+     },
+     "warnings": []
+    },
+    {
+     "id": "q16",
+     "tags": [
+      "table",
+      "docx"
+     ],
+     "question": "How many engineers did Halvard have at the end of 2025?",
+     "expected_answer": "251 (up from 198 in 2024).",
+     "answer": "Halvard had 251 engineers at the end of 2025 [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8862,
+     "top_rerank_score": 0.9985097406283558,
+     "prompt_tokens": 728,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 769.25,
+      "context": 24.11,
+      "time_to_first_token": 5489.72,
+      "generation": 8108.75,
+      "total": 8902.79
+     },
+     "warnings": []
+    },
+    {
+     "id": "q17",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "How many employees did the company have at year end?",
+     "expected_answer": "612 employees.",
+     "answer": "The company had 612 employees at year end [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7837,
+     "top_rerank_score": 0.9955150996815636,
+     "prompt_tokens": 794,
+     "completion_tokens": 17,
+     "timings_ms": {
+      "retrieval": 769.73,
+      "context": 16.78,
+      "time_to_first_token": 9756.6,
+      "generation": 11820.07,
+      "total": 12607.43
+     },
+     "warnings": []
+    },
+    {
+     "id": "q18",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "What are the main business risks?",
+     "expected_answer": "Dependence on a single gearbox supplier, rising semiconductor prices and slower growth in European logistics.",
+     "answer": "The main business risks are dependence on a single supplier for precision gearboxes, rising semiconductor prices, and slower growth in European logistics [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7096,
+     "top_rerank_score": 0.7931198390937345,
+     "prompt_tokens": 715,
+     "completion_tokens": 31,
+     "timings_ms": {
+      "retrieval": 839.59,
+      "context": 23.51,
+      "time_to_first_token": 8294.3,
+      "generation": 12010.41,
+      "total": 12875.33
+     },
+     "warnings": []
+    },
+    {
+     "id": "q19",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Until when will spare parts for the Heron arm be available?",
+     "expected_answer": "Until 2030.",
+     "answer": "Spare parts for the Heron arm will remain available until 2030 [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8594,
+     "top_rerank_score": 0.9998427356774162,
+     "prompt_tokens": 751,
+     "completion_tokens": 23,
+     "timings_ms": {
+      "retrieval": 817.27,
+      "context": 16.0,
+      "time_to_first_token": 7243.15,
+      "generation": 9962.05,
+      "total": 10796.16
+     },
+     "warnings": []
+    },
+    {
+     "id": "q20",
+     "tags": [
+      "number",
+      "docx"
+     ],
+     "question": "How much was spent on research and development?",
+     "expected_answer": "17.9 million euros, 12 percent of revenue.",
+     "answer": "Research and development spending was 17.9 million euros [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7718,
+     "top_rerank_score": 0.988185588096651,
+     "prompt_tokens": 758,
+     "completion_tokens": 18,
+     "timings_ms": {
+      "retrieval": 389.8,
+      "context": 15.67,
+      "time_to_first_token": 1568.16,
+      "generation": 3898.84,
+      "total": 4305.32
+     },
+     "warnings": []
+    },
+    {
+     "id": "q21",
+     "tags": [
+      "fact",
+      "docx"
+     ],
+     "question": "Where will the new production line be opened?",
+     "expected_answer": "In Brno.",
+     "answer": "The new production line will be opened in Brno [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7824,
+     "top_rerank_score": 0.6794017843967288,
+     "prompt_tokens": 782,
+     "completion_tokens": 16,
+     "timings_ms": {
+      "retrieval": 861.21,
+      "context": 19.06,
+      "time_to_first_token": 13385.28,
+      "generation": 15825.91,
+      "total": 16707.13
+     },
+     "warnings": []
+    },
+    {
+     "id": "q22",
+     "tags": [
+      "code",
+      "md"
+     ],
+     "question": "What does error E-217 mean?",
+     "expected_answer": "Communication with the controller was lost; check the cable and restart the controller.",
+     "answer": "Error E-217 means communication with the controller was lost. Check the controller cable and restart the controller [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Error E-217 means communication with the controller was lost."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8269,
+     "top_rerank_score": 0.9995865926832735,
+     "prompt_tokens": 786,
+     "completion_tokens": 28,
+     "timings_ms": {
+      "retrieval": 1061.66,
+      "context": 27.12,
+      "time_to_first_token": 3779.41,
+      "generation": 7468.32,
+      "total": 8559.38
+     },
+     "warnings": []
+    },
+    {
+     "id": "q23",
+     "tags": [
+      "code",
+      "md"
+     ],
+     "question": "What should I do after an E-412 error?",
+     "expected_answer": "Do not restart the arm; contact Halvard service (encoder fault).",
+     "answer": "After an E-412 error, do not restart the arm; contact Halvard service [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8108,
+     "top_rerank_score": 0.9147037245565235,
+     "prompt_tokens": 795,
+     "completion_tokens": 25,
+     "timings_ms": {
+      "retrieval": 825.64,
+      "context": 21.11,
+      "time_to_first_token": 1744.72,
+      "generation": 4986.46,
+      "total": 5834.97
+     },
+     "warnings": []
+    },
+    {
+     "id": "q24",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "What is the maximum payload of the Kestrel arm?",
+     "expected_answer": "12 kg.",
+     "answer": "The maximum payload of the Kestrel arm is 12 kg [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8903,
+     "top_rerank_score": 0.9998783160542586,
+     "prompt_tokens": 783,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 843.52,
+      "context": 17.91,
+      "time_to_first_token": 8696.15,
+      "generation": 11065.06,
+      "total": 11927.48
+     },
+     "warnings": []
+    },
+    {
+     "id": "q25",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "How often should the gearbox lubricant be replaced?",
+     "expected_answer": "Every 8,000 operating hours or every two years, whichever comes first.",
+     "answer": "The gearbox lubricant should be replaced every 8,000 operating hours or every two years, whichever comes first [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.1667,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8493,
+     "top_rerank_score": 0.9997295925171158,
+     "prompt_tokens": 783,
+     "completion_tokens": 30,
+     "timings_ms": {
+      "retrieval": 851.86,
+      "context": 9.49,
+      "time_to_first_token": 768.32,
+      "generation": 4416.2,
+      "total": 5278.48
+     },
+     "warnings": []
+    },
+    {
+     "id": "q26",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "At what contact force does the arm stop?",
+     "expected_answer": "Above 150 newtons.",
+     "answer": "The arm stops automatically when contact force exceeds 150 newtons [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.25,
+     "context_recall": 1.0,
+     "sources": 4,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7596,
+     "top_rerank_score": 0.9991772660421485,
+     "prompt_tokens": 780,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 1118.03,
+      "context": 17.25,
+      "time_to_first_token": 8103.06,
+      "generation": 10527.36,
+      "total": 11663.87
+     },
+     "warnings": []
+    },
+    {
+     "id": "q27",
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "question": "How long is the warranty on the Kestrel?",
+     "expected_answer": "36 months from delivery, parts and labour.",
+     "answer": "The warranty on the Kestrel is 36 months from delivery [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8971,
+     "top_rerank_score": 0.9998981078732662,
+     "prompt_tokens": 794,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 861.04,
+      "context": 18.45,
+      "time_to_first_token": 1419.65,
+      "generation": 3979.98,
+      "total": 4860.35
+     },
+     "warnings": []
+    },
+    {
+     "id": "q28",
+     "tags": [
+      "trap",
+      "txt"
+     ],
+     "question": "How often do I have to change my password?",
+     "expected_answer": "Only when there is a sign of compromise; there is no scheduled rotation.",
+     "answer": "Passwords must be changed only when there is a sign of compromise; there is no scheduled rotation [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7149,
+     "top_rerank_score": 0.006525469446259452,
+     "prompt_tokens": 734,
+     "completion_tokens": 24,
+     "timings_ms": {
+      "retrieval": 933.38,
+      "context": 16.24,
+      "time_to_first_token": 4470.9,
+      "generation": 7176.75,
+      "total": 8127.65
+     },
+     "warnings": []
+    },
+    {
+     "id": "q29",
+     "tags": [
+      "number",
+      "txt"
+     ],
+     "question": "What is the minimum password length?",
+     "expected_answer": "14 characters.",
+     "answer": "The minimum password length is 14 characters [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [
+      "The minimum password length is 14 characters."
+     ],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8432,
+     "top_rerank_score": 0.0789737184007896,
+     "prompt_tokens": 786,
+     "completion_tokens": 15,
+     "timings_ms": {
+      "retrieval": 868.19,
+      "context": 18.15,
+      "time_to_first_token": 5087.77,
+      "generation": 6788.33,
+      "total": 7675.95
+     },
+     "warnings": []
+    },
+    {
+     "id": "q30",
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "question": "How quickly must a security incident be reported?",
+     "expected_answer": "Within one hour.",
+     "answer": "A security incident must be reported within one hour [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.866,
+     "top_rerank_score": 0.7084834403345664,
+     "prompt_tokens": 740,
+     "completion_tokens": 15,
+     "timings_ms": {
+      "retrieval": 1205.9,
+      "context": 19.08,
+      "time_to_first_token": 4872.88,
+      "generation": 6570.41,
+      "total": 7796.58
+     },
+     "warnings": []
+    },
+    {
+     "id": "q31",
+     "tags": [
+      "fact",
+      "txt"
+     ],
+     "question": "How is customer robot telemetry classified?",
+     "expected_answer": "Confidential.",
+     "answer": "Customer robot telemetry is classified as Confidential [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8484,
+     "top_rerank_score": 0.9833143889406303,
+     "prompt_tokens": 725,
+     "completion_tokens": 13,
+     "timings_ms": {
+      "retrieval": 1018.01,
+      "context": 18.5,
+      "time_to_first_token": 2132.93,
+      "generation": 3600.91,
+      "total": 4639.03
+     },
+     "warnings": []
+    },
+    {
+     "id": "q32",
+     "tags": [
+      "fact",
+      "md"
+     ],
+     "question": "When are salaries paid?",
+     "expected_answer": "On the 25th of each month (earlier if it falls on a weekend).",
+     "answer": "Salaries are paid on the 25th of each month. If the 25th falls on a weekend, payment is made on the last working day before it [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "partially_grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [
+      "Salaries are paid on the 25th of each month."
+     ],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7961,
+     "top_rerank_score": 0.9995754544825071,
+     "prompt_tokens": 731,
+     "completion_tokens": 41,
+     "timings_ms": {
+      "retrieval": 338.78,
+      "context": 16.11,
+      "time_to_first_token": 8525.98,
+      "generation": 13313.37,
+      "total": 13669.39
+     },
+     "warnings": []
+    },
+    {
+     "id": "q33",
+     "tags": [
+      "number",
+      "md"
+     ],
+     "question": "How much does Halvard contribute to the pension plan?",
+     "expected_answer": "6 percent of base salary, plus matching of employee contributions up to another 3 percent.",
+     "answer": "Halvard contributes 6 percent of base salary to the company pension plan [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 0.5,
+     "correct": false,
+     "citations": [
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.2,
+     "context_recall": 1.0,
+     "sources": 5,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8107,
+     "top_rerank_score": 0.9982295039860591,
+     "prompt_tokens": 752,
+     "completion_tokens": 20,
+     "timings_ms": {
+      "retrieval": 949.29,
+      "context": 17.59,
+      "time_to_first_token": 10141.58,
+      "generation": 14533.18,
+      "total": 15501.28
+     },
+     "warnings": []
+    },
+    {
+     "id": "q34",
+     "tags": [
+      "multi-document"
+     ],
+     "question": "What equipment does a new starter receive, and do they get a buddy?",
+     "expected_answer": "A laptop and a monitor on the first day, and an onboarding buddy from another team for three months.",
+     "answer": "A new starter receives a laptop and a monitor on their first day [Source 2]. Yes, every new starter is paired with an onboarding buddy from another team for their first three months [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2,
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.3333,
+     "context_recall": 1.0,
+     "sources": 6,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.7587,
+     "top_rerank_score": 0.6242636990592466,
+     "prompt_tokens": 794,
+     "completion_tokens": 44,
+     "timings_ms": {
+      "retrieval": 962.62,
+      "context": 13.56,
+      "time_to_first_token": 10135.47,
+      "generation": 20910.3,
+      "total": 21887.77
+     },
+     "warnings": []
+    },
+    {
+     "id": "q35",
+     "tags": [
+      "multi-document"
+     ],
+     "question": "How must work laptops be protected, and how often are they replaced?",
+     "expected_answer": "Full-disk encryption and automatic lock after five minutes; replaced every four years.",
+     "answer": "Work laptops must use full-disk encryption and lock automatically after five minutes of inactivity [Source 2]. They are replaced every four years, or earlier if repair is not economical [Source 1].",
+     "status": "answered",
+     "refusal_reason": null,
+     "correct_refusal_decision": true,
+     "key_fact_recall": 1.0,
+     "correct": true,
+     "citations": [
+      2,
+      1
+     ],
+     "citation_precision": 1.0,
+     "citation_recall": 1.0,
+     "context_precision": 0.6667,
+     "context_recall": 1.0,
+     "sources": 3,
+     "grounding": "grounded",
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": 0.8361,
+     "top_rerank_score": 0.9301819598204625,
+     "prompt_tokens": 738,
+     "completion_tokens": 42,
+     "timings_ms": {
+      "retrieval": 1144.94,
+      "context": 22.82,
+      "time_to_first_token": 4624.26,
+      "generation": 10642.67,
+      "total": 11812.24
+     },
+     "warnings": []
+    },
+    {
+     "id": "q36",
+     "tags": [
+      "scope",
+      "pdf"
+     ],
+     "question": "How many vacation days do contractors get?",
+     "expected_answer": "The handbook does not say: contractors are covered by their individual agreements.",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": false,
+     "key_fact_recall": 0.0,
+     "correct": false,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": 0.0,
+     "context_recall": 0.0,
+     "sources": 5,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.01490952886799313,
+     "prompt_tokens": 742,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 1097.46,
+      "context": 29.63,
+      "time_to_first_token": 7020.55,
+      "generation": 7256.07,
+      "total": 8383.99
+     },
+     "warnings": []
+    },
+    {
+     "id": "q37",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "What is the dress code at Halvard?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 3,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.8131896246852137,
+     "prompt_tokens": 755,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 830.77,
+      "context": 21.04,
+      "time_to_first_token": 1433.24,
+      "generation": 1682.62,
+      "total": 2535.6
+     },
+     "warnings": []
+    },
+    {
+     "id": "q38",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "Who is the CEO of Halvard Robotics?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 5,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.9649653429481091,
+     "prompt_tokens": 783,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 810.77,
+      "context": 17.39,
+      "time_to_first_token": 10600.56,
+      "generation": 12040.25,
+      "total": 12869.22
+     },
+     "warnings": []
+    },
+    {
+     "id": "q39",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "How much does a Kestrel arm cost?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 4,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.9887371024160514,
+     "prompt_tokens": 722,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 1069.07,
+      "context": 88.91,
+      "time_to_first_token": 2258.04,
+      "generation": 2576.44,
+      "total": 3735.88
+     },
+     "warnings": []
+    },
+    {
+     "id": "q40",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "What was the company's revenue in 2023?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "model_declined",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 4,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.9494453795370006,
+     "prompt_tokens": 730,
+     "completion_tokens": 3,
+     "timings_ms": {
+      "retrieval": 2389.15,
+      "context": 44.0,
+      "time_to_first_token": 8879.33,
+      "generation": 9281.03,
+      "total": 11715.67
+     },
+     "warnings": []
+    },
+    {
+     "id": "q41",
+     "tags": [
+      "unanswerable",
+      "on-topic"
+     ],
+     "question": "Is there a company car scheme?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "insufficient_evidence",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 0,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 0.00031298233078009104,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "timings_ms": {
+      "retrieval": 1380.35,
+      "total": 1380.39
+     },
+     "warnings": []
+    },
+    {
+     "id": "q42",
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "question": "What is the capital of Australia?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "insufficient_evidence",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 0,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 1.6900159062772452e-05,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "timings_ms": {
+      "retrieval": 1097.07,
+      "total": 1097.09
+     },
+     "warnings": []
+    },
+    {
+     "id": "q43",
+     "tags": [
+      "unanswerable",
+      "off-topic"
+     ],
+     "question": "How do I bake sourdough bread?",
+     "expected_answer": "",
+     "answer": "I could not find sufficient information in your uploaded documents to answer this question.",
+     "status": "refused",
+     "refusal_reason": "insufficient_evidence",
+     "correct_refusal_decision": true,
+     "key_fact_recall": null,
+     "correct": null,
+     "citations": [],
+     "citation_precision": null,
+     "citation_recall": null,
+     "context_precision": null,
+     "context_recall": null,
+     "sources": 0,
+     "grounding": null,
+     "unsupported_numbers": [],
+     "uncited_sentences": [],
+     "weakly_supported_sentences": [],
+     "verification": null,
+     "unsupported_claims": [],
+     "answer_relevance": null,
+     "top_rerank_score": 1.6126841324635336e-05,
+     "prompt_tokens": null,
+     "completion_tokens": null,
+     "timings_ms": {
+      "retrieval": 995.59,
+      "total": 995.62
+     },
+     "warnings": []
+    }
+   ]
+  }
+ ],
+ "finished_at": "2026-12-17T12:31:57+00:00",
+ "duration_s": 1933.0
+}

@@ -1,7 +1,9 @@
 """Shared test fixtures.
 
 Every test gets an isolated data directory and SQLite database under ``tmp_path``; nothing
-touches the developer's real ``data/`` directory or a running llama-server.
+touches the developer's real ``data/`` directory, a running llama-server or model weights
+(chunking uses whitespace words and a hashing embedder; see tests/fakes.py). Vectors go to a
+real embedded Qdrant under ``tmp_path``.
 """
 
 from __future__ import annotations
@@ -15,7 +17,7 @@ from fastapi.testclient import TestClient
 
 from app.core.config import LLMSettings, Settings
 from app.database.migrations import upgrade_to_head
-from app.main import create_app
+from tests.fakes import create_test_app
 
 # Port 9 (discard) on loopback: nothing listens there, so connections fail fast.
 UNREACHABLE_LLM_URL = "http://127.0.0.1:9"
@@ -36,7 +38,7 @@ def settings(tmp_path: Path) -> Settings:
 
 @pytest.fixture
 def app(settings: Settings) -> FastAPI:
-    return create_app(settings)
+    return create_test_app(settings)
 
 
 @pytest.fixture

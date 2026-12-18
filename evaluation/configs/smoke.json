@@ -1,0 +1,7 @@
+{
+  "name": "smoke",
+  "description": "A quick check of the evaluation pipeline: default index, hybrid retrieval with and without reranking, and three answers.",
+  "dataset": "evaluation/datasets/halvard.json",
+  "retrieval": {"k": [1, 3, 5], "matrix": {"rerank": [false, true]}},
+  "answers": {"questions": ["q01", "q28", "q42"], "variants": [{"name": "default"}]}
+}

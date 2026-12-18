@@ -1,23 +1,92 @@
-# Local stack. llama-server runs natively on the host by default (scripts/run_llama_server.sh):
-# on macOS, Docker containers get no GPU and the Linux VM adds memory overhead, so native
-# inference is faster and lighter. Services are added here as milestones need them.
+# Full local stack: web UI (nginx) -> backend API -> Qdrant, with the LLM in llama-server.
+#
+#   docker compose up --build            # UI at http://localhost:3000, API docs at /api/v1/docs
+#   DOCKER_LLM_URL=http://llm:8080 docker compose --profile llm up   # LLM in a container too
+#
+# By default llama-server runs natively on the host (scripts/run_llama_server.sh): on macOS,
+# containers get no GPU/Metal and the Linux VM adds memory overhead, so native inference is
+# faster and lighter. Model weights are never downloaded at runtime: fetch them once with
+# scripts/download_models.py (they are mounted read-only from ./models).
 services:
+  frontend:
+    build: ./frontend
+    ports:
+      # Only the UI is published; it proxies /api to the backend on the internal network.
+      - "127.0.0.1:${RAG_WEB_PORT:-3000}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
   backend:
     build: ./backend
-    ports:
-      - "8000:8000"
+    # Not published on the host: reach the API through the frontend (/api/v1/...).
+    expose:
+      - "8000"
     env_file:
       - path: .env
         required: false
     environment:
+      RAG_ENVIRONMENT: production
+      # One JSON object per log line. Set here because .env (copied from .env.example for
+      # native runs) sets it to false, and env_file would otherwise win over the image default.
+      RAG_LOG_JSON: "true"
       RAG_DATA_DIR: /data
-      # Reach llama-server running on the host machine.
-      RAG_LLM__BASE_URL: http://host.docker.internal:8080
+      RAG_MODELS__MODELS_DIR: /models
+      RAG_VECTOR_STORE__URL: http://qdrant:6333
+      # llama-server on the host by default; with --profile llm use DOCKER_LLM_URL=http://llm:8080.
+      # A separate variable on purpose: .env's RAG_LLM__BASE_URL (127.0.0.1, for native runs)
+      # would point at the container itself.
+      RAG_LLM__BASE_URL: ${DOCKER_LLM_URL:-http://host.docker.internal:8080}
+      # nginx in the frontend container overwrites X-Forwarded-For with the client address,
+      # and the backend is reachable only through it, so the header can be trusted.
+      RAG_RATE_LIMIT__TRUST_FORWARDED_FOR: "true"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - rag-data:/data
+      - ./models:/models:ro
+      # Datasets, corpora and presets for the Evaluation page (runs are stored in the database).
+      - ./evaluation:/evaluation:ro
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+  # Qdrant server (HNSW index, payload indexes). Running the backend natively instead uses
+  # embedded Qdrant under data/qdrant, with no extra service.
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    expose:
+      - "6333"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    restart: unless-stopped
+
+  # Optional containerised LLM (CPU). Official llama.cpp image; build b12973 is the published
+  # server image closest to the native build the measurements used (b12977).
+  llm:
+    profiles: ["llm"]
+    image: ghcr.io/ggml-org/llama.cpp:server-b12973
+    command:
+      - --model
+      - /models/llm/${LLM_MODEL_FILE:-Qwen3-4B-Instruct-2507-Q4_K_M.gguf}
+      - --ctx-size
+      - "${LLM_CTX_SIZE:-8192}"
+      - --threads
+      - "${LLM_THREADS:-6}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --parallel
+      - "1"
+      - --jinja
+    expose:
+      - "8080"
+    volumes:
+      - ./models:/models:ro
     restart: unless-stopped
 
 volumes:
   rag-data:
+  qdrant-data:

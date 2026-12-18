@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # Backend API image. CPU-only; the LLM runs in llama-server (natively on the host by default).
 FROM python:3.11-slim
 
@@ -8,15 +9,20 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     PATH="/opt/venv/bin:${PATH}" \
     RAG_DATA_DIR=/data \
-    RAG_LOG_JSON=true
+    RAG_LOG_JSON=true \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
 
 COPY --from=ghcr.io/astral-sh/uv:0.12.6 /uv /bin/uv
 
 WORKDIR /app
 
-# Dependencies first: this layer is cached until pyproject.toml / uv.lock change.
+# Dependencies first: this layer is cached until pyproject.toml / uv.lock change. uv's download
+# cache lives in a BuildKit cache mount, so rebuilds reuse it but it never enters the image
+# (it was 1.3 GB of a 4 GB image).
 COPY pyproject.toml uv.lock ./
-RUN uv sync --locked --no-dev --no-install-project
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --no-install-project
 
 COPY alembic.ini ./
 COPY alembic ./alembic

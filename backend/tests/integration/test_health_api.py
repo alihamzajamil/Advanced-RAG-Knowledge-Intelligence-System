@@ -9,7 +9,7 @@ from sqlalchemy import create_engine
 
 from app import __version__
 from app.core.config import LLMSettings, Settings
-from app.main import create_app
+from tests.fakes import create_test_app
 
 pytestmark = pytest.mark.integration
 
@@ -41,7 +41,7 @@ def test_ready_when_database_and_llm_are_up(llm_settings: Settings) -> None:
         router.get(f"{LLM_URL}/health").mock(
             return_value=httpx.Response(200, json={"status": "ok"})
         )
-        with TestClient(create_app(llm_settings)) as client:
+        with TestClient(create_test_app(llm_settings)) as client:
             response = client.get("/api/v1/health/ready")
 
     assert response.status_code == 200
@@ -65,7 +65,7 @@ def test_degraded_while_llm_model_is_loading(llm_settings: Settings) -> None:
         router.get(f"{LLM_URL}/health").mock(
             return_value=httpx.Response(503, json={"error": {"message": "Loading model"}})
         )
-        with TestClient(create_app(llm_settings)) as client:
+        with TestClient(create_test_app(llm_settings)) as client:
             response = client.get("/api/v1/health/ready")
 
     body = response.json()
